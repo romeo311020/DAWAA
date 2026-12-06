@@ -1,0 +1,65 @@
+# دوائي — منصة الأدوية والصيدليات
+
+منصة ويب متجاوبة (PWA) للبحث عن الأدوية وربط المستخدمين بالصيدليات، مع لوحة للصيدليات ولوحة إدارة.
+
+**التقنيات:** React 18 + Vite · Firebase (Auth, Firestore, Storage, Functions, Hosting) · Zustand · TanStack Query
+
+## حالة المشروع
+
+| المرحلة | الوصف | الحالة |
+|---|---|---|
+| 1 | إعداد المشروع، Design System، RTL، الثيمات، الراوتر والحراس | ✅ |
+| 2 | Auth + Custom Claims + سكربت Admin | ✅ (كود جاهز، يُجرَّب بعد ربط Firebase) |
+| 3 | Security Rules + Cloud Functions | ⏳ |
+| 4 | واجهة العميل | ⏳ |
+| 5 | لوحة الصيدلية | ⏳ |
+| 6 | لوحة Super Admin | ⏳ |
+| 7 | الطلبات والإشعارات والبحث بالصورة | ⏳ |
+| 8 | الاختبارات (Emulator) | ⏳ |
+| 9 | النشر | ⏳ |
+
+## التشغيل محليًا
+
+```bash
+cd web
+npm install
+cp ../.env.example .env.local   # ثم املأ إعدادات Firebase
+npm run dev
+```
+
+## الأمان
+
+- لا تُرفع أي مفاتيح أو ملفات `.env` أو Service Account (محمية في `.gitignore`).
+- الدور (`customer | pharmacy | admin`) يُخزَّن في Custom Claims ويُضبط من الخادم فقط.
+- حساب Admin يُنشأ عبر سكربت محلي فقط (المرحلة 2)، ولا توجد واجهة لإنشائه.
+- قواعد Firestore/Storage الحالية تمنع كل شيء مؤقتًا إلى حين المرحلة 3.
+
+## تعيين المدير
+
+1. سجّل حسابك من التطبيق وأكّد بريدك.
+2. أنشئ `scripts/admins.local.json` (انظر `admins.example.json`).
+3. نزّل Service Account خارج المستودع ثم:
+```bash
+cd scripts && npm install
+export GOOGLE_APPLICATION_CREDENTIALS=/path/to/serviceAccount.json
+node setAdmin.js
+```
+4. سجّل الخروج والدخول ليظهر دور المدير.
+
+## الهوية
+
+- الألوان: أبيض + أزرق (فاتح) / كحلي + أزرق (غامق) — من `tokens.css`
+- الخط: Abd Elrady Pro
+- بنية الملفات: كل قسم ومكوّن في ملفه (انظر `AGENTS.md`)
+
+## الهيكل
+
+```
+firebase.json · firestore.rules · storage.rules
+functions/   Cloud Functions (المرحلة 3)
+scripts/     سكربتات إدارية محلية
+web/src/
+  app/ core/ shared/ layouts/ features/
+```
+
+> المعلومات الدوائية للتعريف فقط، ولا يقدّم التطبيق تشخيصًا أو جرعات أو توصيات علاجية.

@@ -1,0 +1,10 @@
+rules_version = '2';
+
+// ⚠️ قواعد مؤقتة للمرحلة 1: منع كل شيء. القواعد الكاملة في المرحلة 3.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

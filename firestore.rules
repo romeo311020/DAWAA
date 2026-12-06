@@ -1,0 +1,11 @@
+rules_version = '2';
+
+// ⚠️ قواعد مؤقتة للمرحلة 1: تمنع كل شيء افتراضيًا (آمنة).
+// القواعد الكاملة حسب الأدوار تُكتب في المرحلة 3.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
