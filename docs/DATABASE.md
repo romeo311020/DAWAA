@@ -3,21 +3,21 @@
 الأدوار (Custom Claims في التوكن، تُضبط من الخادم فقط):
 `role = customer | pharmacy | admin` و`pharmacyId` لصاحب الصيدلية المعتمدة.
 
-**رموز الصلاحيات:** 👤 العميل · 🏥 الصيدلية المعتمدة · 🛡️ الأدمن · ⚙️ الدوال (Admin SDK) فقط
+**رموز الصلاحيات:** العميل العميل · الصيدلية الصيدلية المعتمدة · الأدمن الأدمن · الدوال الدوال (Admin SDK) فقط
 
 | Collection | قراءة | كتابة |
 |---|---|---|
-| `users` | صاحبها، 🛡️ | ⚙️ إنشاء/دور/حالة. المستخدم يعدّل: displayName, phone, addresses, themePref |
-| `pharmacies` | المعتمدة للجميع (مسجّلين)، وصاحبها، 🛡️ | ⚙️ إنشاء/حالة. 🏥 تعدّل بياناتها العامة فقط |
-| `pharmacy_private` | المالك، 🛡️ | ⚙️ فقط |
-| `categories` | النشطة، 🛡️ الكل | 🛡️ |
-| `medicines` | النشطة، 🛡️ الكل | 🛡️ |
-| `pharmacy_inventory` | ما `pharmacyActive == true`، 🏥 مخزونها، 🛡️ | 🏥 مخزونها فقط (صيدلية معتمدة)، 🛡️ حذف |
+| `users` | صاحبها، الأدمن | الدوال إنشاء/دور/حالة. المستخدم يعدّل: displayName, phone, addresses, themePref |
+| `pharmacies` | المعتمدة للجميع (مسجّلين)، وصاحبها، الأدمن | الدوال إنشاء/حالة. الصيدلية تعدّل بياناتها العامة فقط |
+| `pharmacy_private` | المالك، الأدمن | الدوال فقط |
+| `categories` | النشطة، الأدمن الكل | الأدمن |
+| `medicines` | النشطة، الأدمن الكل | الأدمن |
+| `pharmacy_inventory` | ما `pharmacyActive == true`، الصيدلية مخزونها، الأدمن | الصيدلية مخزونها فقط (صيدلية معتمدة)، الأدمن حذف |
 | `carts` | صاحبها | صاحبها |
-| `orders` | العميل صاحب الطلب، 🏥 صيدلية الطلب، 🛡️ | ⚙️ فقط (المرحلة 7) |
-| `notifications` | صاحبها | ⚙️ إنشاء. صاحبها يغيّر `isRead` فقط |
-| `audit_logs` | 🛡️ | ⚙️ فقط |
-| `settings` | الجميع | 🛡️ |
+| `orders` | العميل صاحب الطلب، الصيدلية صيدلية الطلب، الأدمن | الدوال فقط (المرحلة 7) |
+| `notifications` | صاحبها | الدوال إنشاء. صاحبها يغيّر `isRead` فقط |
+| `audit_logs` | الأدمن | الدوال فقط |
+| `settings` | الجميع | الأدمن |
 
 ## الحقول
 
@@ -68,10 +68,10 @@ users 1─1 carts · users 1─N orders N─1 pharmacies · users 1─N notifica
 |---|---|---|
 | `onUserCreate` | تلقائي | role=customer + إنشاء users/{uid} |
 | `submitPharmacyRequest` | عميل | ينشئ pharmacies + pharmacy_private بحالة pending |
-| `approvePharmacy` | 🛡️ | pending → approved، يمنح role=pharmacy + pharmacyId |
-| `rejectPharmacy` | 🛡️ | pending → rejected مع سبب إلزامي |
-| `setPharmacyStatus` | 🛡️ | suspend/reactivate: يسحب/يعيد الصلاحية ويخفي/يُظهر المخزون |
-| `setUserStatus` | 🛡️ | يوقف/يفعّل حساب Auth (لا يمكن إيقاف مدير ولا النفس) |
+| `approvePharmacy` | الأدمن | pending → approved، يمنح role=pharmacy + pharmacyId |
+| `rejectPharmacy` | الأدمن | pending → rejected مع سبب إلزامي |
+| `setPharmacyStatus` | الأدمن | suspend/reactivate: يسحب/يعيد الصلاحية ويخفي/يُظهر المخزون |
+| `setUserStatus` | الأدمن | يوقف/يفعّل حساب Auth (لا يمكن إيقاف مدير ولا النفس) |
 
 كل عملية إدارية تُسجَّل في `audit_logs`. لا توجد دالة لترقية أحد إلى Admin عمدًا (السكربت المحلي فقط).
 
