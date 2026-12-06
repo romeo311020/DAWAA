@@ -7,3 +7,4 @@
 }
 .auth__ok { background: var(--success-soft); color: var(--success); }
 .auth__links { display: flex; justify-content: space-between; gap: var(--space-3); font-size: 0.9rem; flex-wrap: wrap; }
+.auth__card { border-block-start: 5px solid var(--primary); }

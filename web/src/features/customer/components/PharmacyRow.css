@@ -1,0 +1,7 @@
+.ph {
+  display: flex; gap: var(--space-4); padding: var(--space-4); background: var(--surface);
+  border: 1px solid var(--border); border-radius: var(--radius-lg); border-inline-start: 5px solid var(--accent);
+}
+.ph__icon { display: grid; place-items: center; width: 48px; height: 48px; flex: none; border-radius: var(--radius); background: var(--accent-soft); color: var(--accent); }
+.ph__body { flex: 1; min-width: 0; display: grid; gap: 4px; }
+.ph__line { display: flex; align-items: center; gap: 6px; font-size: 0.88rem; color: var(--text-muted); }

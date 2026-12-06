@@ -9,15 +9,15 @@ import { Skeleton } from '../../shared/components/Skeleton';
 const AdminHome = lazy(() => import('./AdminHome'));
 
 const links = [
-  { to: '/admin', label: 'الرئيسية', icon: '📊', end: true },
-  { to: '/admin/users', label: 'المستخدمون', icon: '👥' },
-  { to: '/admin/pharmacies', label: 'الصيدليات', icon: '🏥' },
-  { to: '/admin/medicines', label: 'الأدوية', icon: '💊' },
-  { to: '/admin/categories', label: 'التصنيفات', icon: '🗂️' },
-  { to: '/admin/inventory', label: 'مراقبة المخزون', icon: '📦' },
-  { to: '/admin/content', label: 'المحتوى', icon: '📝' },
-  { to: '/admin/reports', label: 'التقارير', icon: '📈' },
-  { to: '/admin/audit', label: 'سجل العمليات', icon: '🧾' },
+  { to: '/admin', label: 'الرئيسية', icon: 'dashboard', end: true },
+  { to: '/admin/users', label: 'المستخدمون', icon: 'users' },
+  { to: '/admin/pharmacies', label: 'الصيدليات', icon: 'pharmacy' },
+  { to: '/admin/medicines', label: 'الأدوية', icon: 'pill' },
+  { to: '/admin/categories', label: 'التصنيفات', icon: 'grid' },
+  { to: '/admin/inventory', label: 'مراقبة المخزون', icon: 'box' },
+  { to: '/admin/content', label: 'المحتوى', icon: 'edit' },
+  { to: '/admin/reports', label: 'التقارير', icon: 'chart' },
+  { to: '/admin/audit', label: 'سجل العمليات', icon: 'file' },
 ];
 
 const soon = (path, title) => ({ path, element: <ComingSoon title={title} phase="المرحلة 6" /> });

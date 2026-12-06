@@ -15,7 +15,7 @@ function initial() {
 function apply(theme) {
   document.documentElement.setAttribute('data-theme', theme);
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', theme === 'dark' ? '#0a1224' : '#2563eb');
+  if (meta) meta.setAttribute('content', theme === 'dark' ? '#050a07' : '#0c1a12');
 }
 
 export const useThemeStore = create((set, get) => ({

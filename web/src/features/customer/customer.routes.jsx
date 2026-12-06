@@ -1,30 +1,29 @@
-import { ar } from '../../core/i18n/ar';
-import { isFirebaseConfigured } from '../../core/firebase';
 import { CustomerLayout } from '../../layouts/CustomerLayout';
 import { lazy, Suspense } from 'react';
-import { ComingSoon } from '../../shared/components/ComingSoon';
 import { Skeleton } from '../../shared/components/Skeleton';
-import NotConfiguredPage from '../system/NotConfiguredPage';
 import ForbiddenPage from '../system/ForbiddenPage';
 import NotFoundPage from '../system/NotFoundPage';
 
+const HomePage = lazy(() => import('./pages/HomePage'));
+const MedicinePage = lazy(() => import('./pages/MedicinePage'));
+const CartPage = lazy(() => import('./pages/CartPage'));
+const CategoriesPage = lazy(() => import('./pages/CategoriesPage'));
+const AccountPage = lazy(() => import('./pages/AccountPage'));
 const LoginPage = lazy(() => import('../auth/LoginPage'));
 const RegisterPage = lazy(() => import('../auth/RegisterPage'));
 const ForgotPasswordPage = lazy(() => import('../auth/ForgotPasswordPage'));
 const page = (el) => <Suspense fallback={<Skeleton style={{ height: 160 }} />}>{el}</Suspense>;
 
-/** مسارات واجهة العميل (والصفحات العامة). تُستبدل ComingSoon بصفحات حقيقية في المرحلة 4. */
+/** مسارات واجهة العميل (والصفحات العامة). الصفحات تعمل حاليًا ببيانات تجريبية من core/demo. */
 export const customerRoutes = {
   path: '/',
   element: <CustomerLayout />,
   children: [
-    {
-      index: true,
-      element: isFirebaseConfigured ? <ComingSoon title={ar.nav.medicines} phase="المرحلة 4" /> : <NotConfiguredPage />,
-    },
-    { path: 'cart', element: <ComingSoon title={ar.nav.cart} phase="المرحلة 4" /> },
-    { path: 'categories', element: <ComingSoon title={ar.nav.categories} phase="المرحلة 4" /> },
-    { path: 'account', element: <ComingSoon title={ar.nav.account} phase="المرحلة 4" /> },
+    { index: true, element: page(<HomePage />) },
+    { path: 'medicine/:id', element: page(<MedicinePage />) },
+    { path: 'cart', element: page(<CartPage />) },
+    { path: 'categories', element: page(<CategoriesPage />) },
+    { path: 'account', element: page(<AccountPage />) },
     { path: 'login', element: page(<LoginPage />) },
     { path: 'register', element: page(<RegisterPage />) },
     { path: 'forgot-password', element: page(<ForgotPasswordPage />) },

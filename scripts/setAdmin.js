@@ -40,12 +40,12 @@ async function main() {
     try {
       user = await auth.getUserByEmail(email);
     } catch {
-      console.log(`✗ ${email}: غير مسجّل. سجّل الحساب من التطبيق أولًا ثم أعد التشغيل.`);
+      console.log(`[خطأ] ${email}: غير مسجّل. سجّل الحساب من التطبيق أولًا ثم أعد التشغيل.`);
       continue;
     }
 
     if (!user.emailVerified) {
-      console.log(`✗ ${email}: البريد غير مؤكَّد. أكّد البريد أولًا لمنع انتحال الحساب.`);
+      console.log(`[خطأ] ${email}: البريد غير مؤكَّد. أكّد البريد أولًا لمنع انتحال الحساب.`);
       continue;
     }
 
@@ -61,7 +61,7 @@ async function main() {
       after: { role: 'admin' },
       createdAt: FieldValue.serverTimestamp(),
     });
-    console.log(`✓ ${email}: أصبح Admin (يلزمه تسجيل الخروج والدخول مرة أخرى).`);
+    console.log(`[تم] ${email}: أصبح Admin (يلزمه تسجيل الخروج والدخول مرة أخرى).`);
   }
 }
 

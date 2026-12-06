@@ -6,7 +6,7 @@ export function Brand({ title, to }) {
   const inner = (
     <>
       <img className="brand__logo" src={`${import.meta.env.BASE_URL}icons/icon.svg`} alt="" />
-      {title}
+      <span>{title}</span>
     </>
   );
   return to ? <Link to={to} className="brand">{inner}</Link> : <div className="brand">{inner}</div>;
