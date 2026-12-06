@@ -1,0 +1,200 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid || auth != null && auth.token.role === 'admin'",
+        "displayName": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.val() === null || (newData.isString() && newData.val().length >= 2 && newData.val().length <= 80)"
+        },
+        "phone": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.val() === null || (newData.isString() && newData.val().length >= 7 && newData.val().length <= 20)"
+        },
+        "addresses": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.val() === null || newData.numChildren() <= 10"
+        },
+        "themePref": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.val() === null || newData.val() === 'light' || newData.val() === 'dark'"
+        }
+      }
+    },
+    "pharmacies": {
+      ".read": "auth != null",
+      "$pid": {
+        "name": {
+          ".write": "auth != null && auth.token.role === 'pharmacy' && auth.token.pharmacyId === $pid && root.child('pharmacies/' + $pid + '/status').val() === 'approved'",
+          ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 80"
+        },
+        "phone": {
+          ".write": "auth != null && auth.token.role === 'pharmacy' && auth.token.pharmacyId === $pid && root.child('pharmacies/' + $pid + '/status').val() === 'approved'",
+          ".validate": "newData.isString() && newData.val().length <= 20"
+        },
+        "address": {
+          ".write": "auth != null && auth.token.role === 'pharmacy' && auth.token.pharmacyId === $pid && root.child('pharmacies/' + $pid + '/status').val() === 'approved'",
+          ".validate": "newData.isString() && newData.val().length <= 200"
+        },
+        "workingHours": {
+          ".write": "auth != null && auth.token.role === 'pharmacy' && auth.token.pharmacyId === $pid && root.child('pharmacies/' + $pid + '/status').val() === 'approved'",
+          ".validate": "newData.isString() && newData.val().length <= 100"
+        },
+        "description": {
+          ".write": "auth != null && auth.token.role === 'pharmacy' && auth.token.pharmacyId === $pid && root.child('pharmacies/' + $pid + '/status').val() === 'approved'",
+          ".validate": "newData.isString() && newData.val().length <= 600"
+        },
+        "imageUrl": {
+          ".write": "auth != null && auth.token.role === 'pharmacy' && auth.token.pharmacyId === $pid && root.child('pharmacies/' + $pid + '/status').val() === 'approved'",
+          ".validate": "newData.isString() && newData.val().length <= 500"
+        },
+        "updatedAt": {
+          ".write": "auth != null && auth.token.role === 'pharmacy' && auth.token.pharmacyId === $pid && root.child('pharmacies/' + $pid + '/status').val() === 'approved'",
+          ".validate": "newData.val() === now"
+        },
+        "status": {
+          ".write": false
+        },
+        "createdAt": {
+          ".write": false
+        },
+        "$other": {
+          ".validate": true
+        }
+      }
+    },
+    "pharmacy_private": {
+      "$pid": {
+        ".read": "auth != null && auth.token.role === 'admin' || (auth != null && data.child('ownerUid').val() === auth.uid)"
+      }
+    },
+    "categories": {
+      ".read": "auth != null",
+      ".indexOn": [
+        "order"
+      ],
+      "$id": {
+        ".write": "auth != null && auth.token.role === 'admin'"
+      }
+    },
+    "categories_inactive": {
+      ".read": "auth != null && auth.token.role === 'admin'",
+      "$id": {
+        ".write": "auth != null && auth.token.role === 'admin'"
+      }
+    },
+    "medicines": {
+      ".read": "auth != null",
+      ".indexOn": [
+        "nameLower",
+        "categoryId",
+        "barcode"
+      ],
+      "$id": {
+        ".write": "auth != null && auth.token.role === 'admin'"
+      }
+    },
+    "medicines_inactive": {
+      ".read": "auth != null && auth.token.role === 'admin'",
+      "$id": {
+        ".write": "auth != null && auth.token.role === 'admin'"
+      }
+    },
+    "inventory": {
+      "$pid": {
+        ".read": "auth != null && (root.child('pharmacies/' + $pid + '/status').val() === 'approved' || auth != null && auth.token.role === 'admin' || auth.token.pharmacyId === $pid)",
+        "$mid": {
+          ".write": "auth != null && auth.token.role === 'admin' && !newData.exists() || auth != null && auth.token.role === 'pharmacy' && auth.token.pharmacyId === $pid && root.child('pharmacies/' + $pid + '/status').val() === 'approved' && root.child('medicines/' + $mid).exists()",
+          ".validate": "newData.hasChildren(['price','quantity','availability','updatedAt'])",
+          "price": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000"
+          },
+          "quantity": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000000 && newData.val() % 1 === 0"
+          },
+          "availability": {
+            ".validate": "newData.val() === 'in_stock' || newData.val() === 'low' || newData.val() === 'out_of_stock'"
+          },
+          "updatedAt": {
+            ".validate": "newData.val() === now"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    },
+    "medicine_offers": {
+      "$mid": {
+        ".read": "auth != null",
+        ".indexOn": [
+          "price"
+        ]
+      }
+    },
+    "carts": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "!newData.exists() || newData.hasChildren(['items','updatedAt'])",
+        "items": {
+          ".validate": "newData.numChildren() <= 50"
+        },
+        "updatedAt": {
+          ".validate": "newData.val() === now"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "orders": {
+      "$oid": {
+        ".read": "auth != null && (data.child('customerUid').val() === auth.uid || auth != null && auth.token.role === 'admin' || data.child('pharmacyId').val() === auth.token.pharmacyId)"
+      }
+    },
+    "user_orders": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".indexOn": [
+          "createdAt"
+        ]
+      }
+    },
+    "pharmacy_orders": {
+      "$pid": {
+        ".read": "auth != null && auth.token.role === 'admin' || auth != null && auth.token.role === 'pharmacy' && auth.token.pharmacyId === $pid",
+        ".indexOn": [
+          "createdAt",
+          "status"
+        ]
+      }
+    },
+    "notifications": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".indexOn": [
+          "createdAt"
+        ],
+        "$nid": {
+          "isRead": {
+            ".write": "auth != null && auth.uid === $uid",
+            ".validate": "newData.isBoolean()"
+          }
+        }
+      }
+    },
+    "audit_logs": {
+      ".read": "auth != null && auth.token.role === 'admin'",
+      ".indexOn": [
+        "createdAt"
+      ]
+    },
+    "settings": {
+      ".read": true,
+      ".write": "auth != null && auth.token.role === 'admin'"
+    }
+  }
+}
