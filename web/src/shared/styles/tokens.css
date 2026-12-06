@@ -1,0 +1,77 @@
+/* ===== Design Tokens =====
+   الهوية: أبيض + أزرق.
+   كل ألوان المشروع تأتي من هنا فقط، ولا تُكتب ألوان ثابتة داخل المكونات. */
+
+/* ---------- الثيم الفاتح: أبيض وأزرق ---------- */
+:root,
+[data-theme='light'] {
+  --bg: #f5f8ff;
+  --surface: #ffffff;
+  --surface-2: #eaf1ff;
+  --border: #d6e2f7;
+  --text: #0b1b3a;
+  --text-muted: #5a6b8c;
+
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-soft: #dbe8ff;
+  --on-primary: #ffffff;
+
+  --success: #15803d;
+  --success-soft: #dcfce7;
+  --warning: #b45309;
+  --warning-soft: #fef3c7;
+  --danger: #b91c1c;
+  --danger-soft: #fee2e2;
+
+  --shadow-sm: 0 1px 2px rgb(11 27 58 / 0.06);
+  --shadow-md: 0 8px 24px rgb(11 27 58 / 0.1);
+}
+
+/* ---------- الثيم الغامق: كحلي وأزرق ---------- */
+[data-theme='dark'] {
+  --bg: #0a1224;
+  --surface: #101b33;
+  --surface-2: #17264a;
+  --border: #22345e;
+  --text: #e8efff;
+  --text-muted: #93a5c9;
+
+  --primary: #5b9bff;
+  --primary-hover: #82b4ff;
+  --primary-soft: #14284f;
+  --on-primary: #06132b;
+
+  --success: #4ade80;
+  --success-soft: #0f2e1a;
+  --warning: #fbbf24;
+  --warning-soft: #33260a;
+  --danger: #f87171;
+  --danger-soft: #3a1414;
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 8px 24px rgb(0 0 0 / 0.5);
+}
+
+/* ---------- ثوابت مشتركة ---------- */
+:root {
+  --font: 'Abd Elrady Pro', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 20px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur: 180ms;
+
+  --bottom-nav-h: 64px;
+  --sidebar-w: 248px;
+  --topbar-h: 60px;
+}

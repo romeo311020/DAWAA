@@ -1,0 +1,4 @@
+.notice {
+  padding: var(--space-3) var(--space-4); border-radius: var(--radius);
+  background: var(--warning-soft); color: var(--warning); font-size: 0.85rem;
+}

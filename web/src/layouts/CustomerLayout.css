@@ -1,0 +1,33 @@
+/* تخطيط العميل: شريط سفلي على الموبايل، وعلوي على الشاشات الكبيرة */
+.cust { min-height: 100dvh; padding-bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom)); }
+.cust__top {
+  position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between;
+  height: var(--topbar-h); padding-inline: var(--space-4);
+  background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.cust__actions { display: flex; gap: var(--space-2); align-items: center; }
+.cust__main { padding-block: var(--space-5); }
+.cust__notice { margin-block-start: var(--space-5); }
+
+.tabs {
+  position: fixed; inset-inline: 0; bottom: 0; z-index: 20; display: grid; grid-template-columns: repeat(4, 1fr);
+  height: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom);
+  background: var(--surface); border-top: 1px solid var(--border);
+}
+.tab {
+  display: grid; place-content: center; justify-items: center; gap: 2px;
+  font-size: 0.75rem; color: var(--text-muted); transition: color var(--dur) var(--ease);
+}
+.tab:hover { text-decoration: none; }
+.tab__icon { font-size: 1.35rem; line-height: 1; }
+.tab.active { color: var(--primary); font-weight: 700; }
+
+@media (min-width: 900px) {
+  .cust { padding-bottom: 0; }
+  .tabs { position: static; display: flex; gap: var(--space-1); height: auto; padding: 0; background: none; border: 0; }
+  .tab { grid-auto-flow: column; padding: var(--space-2) var(--space-4); border-radius: 999px; font-size: 0.95rem; }
+  .tab.active { background: var(--primary-soft); }
+  .cust__top { display: grid; grid-template-columns: auto 1fr auto; gap: var(--space-5); }
+  .cust__top .tabs { justify-self: center; }
+}

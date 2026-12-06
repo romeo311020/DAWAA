@@ -1,0 +1,13 @@
+import { Link } from 'react-router-dom';
+import './Brand.css';
+
+/** الشعار + الاسم. إذا مُرّر to يصبح رابطًا. */
+export function Brand({ title, to }) {
+  const inner = (
+    <>
+      <img className="brand__logo" src="/icons/icon.svg" alt="" />
+      {title}
+    </>
+  );
+  return to ? <Link to={to} className="brand">{inner}</Link> : <div className="brand">{inner}</div>;
+}

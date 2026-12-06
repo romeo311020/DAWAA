@@ -1,0 +1,6 @@
+{
+  "name": "pharma-platform-scripts",
+  "private": true,
+  "scripts": { "set-admin": "node setAdmin.js" },
+  "dependencies": { "firebase-admin": "^13.0.0" }
+}
