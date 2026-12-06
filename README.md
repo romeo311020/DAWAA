@@ -10,7 +10,7 @@
 |---|---|---|
 | 1 | إعداد المشروع، Design System، RTL، الثيمات، الراوتر والحراس | ✅ |
 | 2 | Auth + Custom Claims + سكربت Admin | ✅ (كود جاهز، يُجرَّب بعد ربط Firebase) |
-| 3 | Security Rules + Cloud Functions | ⏳ |
+| 3 | Security Rules + Cloud Functions | ✅ كود جاهز (النشر والاختبار على Emulator بعهدة مسؤول قاعدة البيانات) |
 | 4 | واجهة العميل | ⏳ |
 | 5 | لوحة الصيدلية | ⏳ |
 | 6 | لوحة Super Admin | ⏳ |
@@ -33,6 +33,17 @@ npm run dev
 - الدور (`customer | pharmacy | admin`) يُخزَّن في Custom Claims ويُضبط من الخادم فقط.
 - حساب Admin يُنشأ عبر سكربت محلي فقط (المرحلة 2)، ولا توجد واجهة لإنشائه.
 - قواعد Firestore/Storage الحالية تمنع كل شيء مؤقتًا إلى حين المرحلة 3.
+
+## النشر على GitHub Pages
+
+1. Settings ← Pages ← **Source: GitHub Actions**.
+2. أي push على `main` يبني ويحدّث الموقع تلقائيًا (`.github/workflows/deploy-pages.yml`).
+3. إعدادات Firebase تُضاف في Settings ← Secrets and variables ← Actions ← **Variables** بأسماء `VITE_FIREBASE_*` (انظر `.env.example`).
+4. أضف نطاق الموقع (`USERNAME.github.io`) في Firebase Authentication ← Authorized domains.
+
+## قاعدة البيانات (Firebase)
+
+يتولاها مسؤول مستقل. ابدأ من [`docs/FIREBASE_SETUP.md`](docs/FIREBASE_SETUP.md) والهيكل في [`docs/DATABASE.md`](docs/DATABASE.md).
 
 ## تعيين المدير
 

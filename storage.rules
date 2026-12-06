@@ -1,10 +1,53 @@
 rules_version = '2';
 
-// ⚠️ قواعد مؤقتة للمرحلة 1: منع كل شيء. القواعد الكاملة في المرحلة 3.
+// قواعد Storage. الرفض افتراضيًا. الحجم والنوع مفحوصان هنا.
 service firebase.storage {
   match /b/{bucket}/o {
-    match /{allPaths=**} {
-      allow read, write: if false;
+    function signedIn() { return request.auth != null; }
+    function claim(name) { return request.auth.token.get(name, ''); }
+    function isAdmin() { return signedIn() && claim('role') == 'admin'; }
+    function isPharmacy() { return signedIn() && claim('role') == 'pharmacy' && claim('pharmacyId') != ''; }
+    function isImage(maxMB) {
+      return request.resource.contentType.matches('image/(jpeg|png|webp)')
+        && request.resource.size < maxMB * 1024 * 1024;
+    }
+    function isImageOrPdf(maxMB) {
+      return request.resource.contentType.matches('(image/(jpeg|png|webp))|application/pdf')
+        && request.resource.size < maxMB * 1024 * 1024;
+    }
+
+    // رخصة الصيدلية: يرفعها صاحب الطلب، وتقرأها الإدارة فقط
+    match /pharmacy_licenses/{uid}/{file} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow create: if signedIn() && request.auth.uid == uid && isImageOrPdf(5);
+      allow update, delete: if false;
+    }
+
+    // صورة الوصفة الطبية: يرفعها العميل، وتقرأها صيدلية الطلب والإدارة (فحص الطلب عبر Firestore)
+    match /prescriptions/{uid}/{orderId}/{file} {
+      allow create: if signedIn() && request.auth.uid == uid && isImage(5);
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin()
+        || (isPharmacy() && firestore.get(/databases/(default)/documents/orders/$(orderId)).data.pharmacyId == claim('pharmacyId')));
+      allow update, delete: if false;
+    }
+
+    // صور الأدوية: الإدارة تكتب، والمسجّلون يقرؤون
+    match /medicine_images/{file} {
+      allow read: if signedIn();
+      allow write: if isAdmin() && isImage(2);
+    }
+
+    // صور الصيدلية: صاحب الصيدلية المعتمدة يكتب
+    match /pharmacy_images/{pharmacyId}/{file} {
+      allow read: if signedIn();
+      allow write: if isPharmacy() && claim('pharmacyId') == pharmacyId && isImage(2);
+    }
+
+    // صور البحث بالصورة: مؤقتة، يرفعها المستخدم وتقرؤها الدالة (Admin SDK) فقط
+    match /search_uploads/{uid}/{file} {
+      allow create: if signedIn() && request.auth.uid == uid && isImage(5);
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow update, delete: if false;
     }
   }
 }

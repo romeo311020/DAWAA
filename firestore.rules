@@ -1,11 +1,129 @@
 rules_version = '2';
 
-// ⚠️ قواعد مؤقتة للمرحلة 1: تمنع كل شيء افتراضيًا (آمنة).
-// القواعد الكاملة حسب الأدوار تُكتب في المرحلة 3.
+// قواعد Firestore الكاملة. المبدأ: الرفض افتراضيًا، وأي عملية حساسة تمر عبر Cloud Functions فقط.
+// الدور يأتي من Custom Claims (role / pharmacyId) التي لا يستطيع العميل تعديلها.
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /{document=**} {
-      allow read, write: if false;
+
+    // ───────────── دوال مساعدة ─────────────
+    function signedIn() { return request.auth != null; }
+    function claim(name) { return request.auth.token.get(name, ''); }
+    function isAdmin() { return signedIn() && claim('role') == 'admin'; }
+    function isPharmacy() { return signedIn() && claim('role') == 'pharmacy' && claim('pharmacyId') != ''; }
+    function myPharmacyId() { return claim('pharmacyId'); }
+    function isSelf(uid) { return signedIn() && request.auth.uid == uid; }
+    function changedKeys() { return request.resource.data.diff(resource.data).affectedKeys(); }
+    function isStr(v, min, max) { return v is string && v.size() >= min && v.size() <= max; }
+
+    // ───────────── users ─────────────
+    // الإنشاء والإيقاف وتغيير الدور من الخادم فقط. المستخدم يعدّل بياناته الشخصية فقط.
+    match /users/{uid} {
+      allow read: if isSelf(uid) || isAdmin();
+      allow create, delete: if false;
+      allow update: if isSelf(uid)
+        && changedKeys().hasOnly(['displayName', 'phone', 'addresses', 'themePref'])
+        && (!('displayName' in request.resource.data) || request.resource.data.displayName == null || isStr(request.resource.data.displayName, 2, 80))
+        && (!('phone' in request.resource.data) || request.resource.data.phone == null || isStr(request.resource.data.phone, 7, 20))
+        && (!('addresses' in request.resource.data) || (request.resource.data.addresses is list && request.resource.data.addresses.size() <= 10))
+        && (!('themePref' in request.resource.data) || request.resource.data.themePref in [null, 'light', 'dark']);
+    }
+
+    // ───────────── pharmacies (بيانات عامة للصيدليات المعتمدة) ─────────────
+    // الاستعلامات العامة يجب أن تتضمن where('status','==','approved').
+    match /pharmacies/{pharmacyId} {
+      allow read: if signedIn() && (resource.data.status == 'approved' || isAdmin()
+                     || (isPharmacy() && myPharmacyId() == pharmacyId));
+      allow create, delete: if false;
+      // صاحب الصيدلية المعتمدة يعدّل بياناتها العامة فقط، وليس status.
+      allow update: if isPharmacy() && myPharmacyId() == pharmacyId
+        && resource.data.status == 'approved'
+        && changedKeys().hasOnly(['name', 'phone', 'address', 'workingHours', 'description', 'imageUrl', 'updatedAt'])
+        && isStr(request.resource.data.name, 2, 80)
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    // ───────────── pharmacy_private (ترخيص ومالك وحالة الطلب) ─────────────
+    // قراءة: المالك والإدارة فقط. كل الكتابة من الخادم.
+    match /pharmacy_private/{pharmacyId} {
+      allow read: if isAdmin() || (signedIn() && resource.data.ownerUid == request.auth.uid);
+      allow write: if false;
+    }
+
+    // ───────────── categories / medicines (كتالوج مرجعي تديره الإدارة) ─────────────
+    // الاستعلامات يجب أن تتضمن where('isActive','==',true) لغير الأدمن.
+    match /categories/{id} {
+      allow read: if signedIn() && (resource.data.isActive == true || isAdmin());
+      allow write: if isAdmin();
+    }
+    match /medicines/{id} {
+      allow read: if signedIn() && (resource.data.isActive == true || isAdmin());
+      allow write: if isAdmin();
+    }
+
+    // ───────────── pharmacy_inventory (المعرّف: {pharmacyId}_{medicineId}) ─────────────
+    // pharmacyActive يُحدَّث من الخادم عند إيقاف/تفعيل الصيدلية. الاستعلامات تتضمن where('pharmacyActive','==',true).
+    match /pharmacy_inventory/{invId} {
+      allow read: if signedIn() && (resource.data.pharmacyActive == true || isAdmin()
+                     || (isPharmacy() && resource.data.pharmacyId == myPharmacyId()));
+
+      allow create: if isPharmacy()
+        && request.resource.data.keys().hasOnly(['pharmacyId', 'medicineId', 'price', 'quantity', 'availability', 'pharmacyActive', 'updatedAt'])
+        && request.resource.data.pharmacyId == myPharmacyId()
+        && invId == request.resource.data.pharmacyId + '_' + request.resource.data.medicineId
+        && request.resource.data.pharmacyActive == true
+        && get(/databases/$(database)/documents/pharmacies/$(myPharmacyId())).data.status == 'approved'
+        && exists(/databases/$(database)/documents/medicines/$(request.resource.data.medicineId))
+        && validStock(request.resource.data);
+
+      allow update: if isPharmacy() && resource.data.pharmacyId == myPharmacyId()
+        && changedKeys().hasOnly(['price', 'quantity', 'availability', 'updatedAt'])
+        && get(/databases/$(database)/documents/pharmacies/$(myPharmacyId())).data.status == 'approved'
+        && validStock(request.resource.data);
+
+      allow delete: if isAdmin() || (isPharmacy() && resource.data.pharmacyId == myPharmacyId());
+    }
+
+    function validStock(d) {
+      return d.price is number && d.price >= 0 && d.price <= 100000
+        && d.quantity is int && d.quantity >= 0 && d.quantity <= 1000000
+        && d.availability in ['in_stock', 'low', 'out_of_stock']
+        && d.updatedAt == request.time;
+    }
+
+    // ───────────── carts ─────────────
+    match /carts/{uid} {
+      allow read, delete: if isSelf(uid);
+      allow create, update: if isSelf(uid)
+        && request.resource.data.keys().hasOnly(['items', 'updatedAt'])
+        && request.resource.data.items is list && request.resource.data.items.size() <= 50
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    // ───────────── orders (الإنشاء والتحديث عبر Functions فقط) ─────────────
+    match /orders/{orderId} {
+      allow read: if signedIn() && (resource.data.customerUid == request.auth.uid || isAdmin()
+                     || (isPharmacy() && resource.data.pharmacyId == myPharmacyId()));
+      allow write: if false;
+    }
+
+    // ───────────── notifications ─────────────
+    match /notifications/{id} {
+      allow read: if signedIn() && resource.data.toUid == request.auth.uid;
+      allow update: if signedIn() && resource.data.toUid == request.auth.uid
+        && changedKeys().hasOnly(['isRead']) && request.resource.data.isRead is bool;
+      allow create, delete: if false;
+    }
+
+    // ───────────── audit_logs: قراءة للأدمن فقط، كتابة من الخادم فقط ─────────────
+    match /audit_logs/{id} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+
+    // ───────────── settings (محتوى المنصة: بانرات وصفحات تعريفية) ─────────────
+    match /settings/{doc} {
+      allow read: if true;
+      allow write: if isAdmin();
     }
   }
 }

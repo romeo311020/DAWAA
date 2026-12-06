@@ -10,6 +10,7 @@ const MESSAGES = {
   'auth/wrong-password': 'البريد أو كلمة المرور غير صحيحة.',
   'auth/user-disabled': 'تم إيقاف هذا الحساب. تواصل مع الإدارة.',
   'auth/too-many-requests': 'محاولات كثيرة. انتظر قليلًا ثم أعد المحاولة.',
+  'app/not-configured': 'الخدمة غير متاحة حاليًا: لم يتم ربط قاعدة البيانات بعد.',
   'auth/network-request-failed': 'تعذّر الاتصال بالإنترنت.',
 };
 

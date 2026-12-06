@@ -5,7 +5,7 @@ import './Brand.css';
 export function Brand({ title, to }) {
   const inner = (
     <>
-      <img className="brand__logo" src="/icons/icon.svg" alt="" />
+      <img className="brand__logo" src={`${import.meta.env.BASE_URL}icons/icon.svg`} alt="" />
       {title}
     </>
   );

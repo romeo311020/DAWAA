@@ -4,8 +4,9 @@
 // لا يمنح هذا الكود أي دور أعلى من customer مهما كان البريد المستخدم.
 const functions = require('firebase-functions/v1');
 const { auth, db, FieldValue } = require('../utils/admin');
+const { REGION } = require('../utils/config');
 
-exports.onUserCreate = functions.region('europe-west1').auth.user().onCreate(async (user) => {
+exports.onUserCreate = functions.region(REGION).auth.user().onCreate(async (user) => {
   await auth().setCustomUserClaims(user.uid, { role: 'customer' });
 
   await db().collection('users').doc(user.uid).set({
