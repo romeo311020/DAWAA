@@ -11,6 +11,7 @@ import './CustomerLayout.css';
 
 const TABS = [
   { to: '/', label: ar.nav.medicines, icon: 'pill', end: true },
+  { to: '/nearby', label: ar.nav.nearby, icon: 'pin' },
   { to: '/cart', label: ar.nav.cart, icon: 'cart', cart: true },
   { to: '/categories', label: ar.nav.categories, icon: 'grid' },
   { to: '/account', label: ar.nav.account, icon: 'user' },

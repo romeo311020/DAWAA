@@ -57,6 +57,10 @@ export default function RegisterPage() {
           <span className="muted">لديك حساب بالفعل؟</span>
           <Link to="/login">{ar.auth.login}</Link>
         </div>
+        <div className="auth__links">
+          <span className="muted">صاحب صيدلية؟</span>
+          <Link to="/join-pharmacy">قدّم طلب انضمام بعد التسجيل</Link>
+        </div>
       </AuthShell>
     </GuestOnly>
   );

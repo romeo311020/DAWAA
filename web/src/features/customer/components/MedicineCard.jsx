@@ -1,13 +1,11 @@
 import { Link } from 'react-router-dom';
 import { Badge } from '../../../shared/components/Badge';
 import { Icon } from '../../../shared/icons/Icon';
-import { categoryOf, minPrice, offersFor } from '../../../core/demo/demoData';
 import './MedicineCard.css';
 
 /** بطاقة دواء في الشبكة: الاسم والتصنيف وأقل سعر وعدد الصيدليات. */
-export function MedicineCard({ medicine: m }) {
-  const cat = categoryOf(m.category);
-  const count = offersFor(m.id).length;
+export function MedicineCard({ medicine: m, category: cat, summary }) {
+  const { count, min } = summary;
   return (
     <Link to={`/medicine/${m.id}`} className="med">
       <div className="med__top">
@@ -18,11 +16,11 @@ export function MedicineCard({ medicine: m }) {
       <p className="med__generic muted">{m.generic}</p>
       <div className="row med__tags">
         <Badge>{m.form}</Badge>
-        <Badge tone="success">{count} صيدليات</Badge>
+        <Badge tone={count ? 'success' : 'danger'}>{count ? `${count.toLocaleString('ar-EG')} صيدليات` : 'غير متوفر'}</Badge>
       </div>
       <div className="med__foot">
         <span className="muted">يبدأ من</span>
-        <strong className="med__price num">{minPrice(m.id).toLocaleString('ar-EG')} ج.م</strong>
+        <strong className="med__price num">{min != null ? `${min.toLocaleString('ar-EG')} ج.م` : '-'}</strong>
       </div>
     </Link>
   );

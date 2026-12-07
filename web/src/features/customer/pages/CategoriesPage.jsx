@@ -1,10 +1,13 @@
 import { Link } from 'react-router-dom';
-import { categories, medicines } from '../../../core/demo/demoData';
+import { useMarket } from '../../../core/data/useMarket';
 import { Icon } from '../../../shared/icons/Icon';
+import { LoginGate } from '../components/LoginGate';
 import './CategoriesPage.css';
 
 /** كل أنواع الأدوية: بطاقة لكل تصنيف مع عدد الأدوية، والضغط يفتح الرئيسية مفلترة. */
 export default function CategoriesPage() {
+  const { categories, medicines, needsLogin } = useMarket();
+  if (needsLogin) return <LoginGate />;
   return (
     <>
       <div className="section-title" style={{ marginBlockStart: 0 }}><h2>الأنواع والوصف</h2></div>

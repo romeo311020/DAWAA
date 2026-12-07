@@ -43,6 +43,7 @@ export default function AccountPage() {
           <Icon name={theme === 'dark' ? 'sun' : 'moon'} />
           <span>{theme === 'dark' ? ar.theme.toLight : ar.theme.toDark}</span>
         </button>
+        {role === 'customer' || !role ? <Link className="acc__row" to="/join-pharmacy"><Icon name="pharmacy" /> هل تملك صيدلية؟ قدّم طلب انضمام</Link> : null}
         {role === 'pharmacy' && <Link className="acc__row" to="/pharmacy"><Icon name="pharmacy" /> {ar.pharmacy.panel}</Link>}
         {role === 'admin' && <Link className="acc__row" to="/admin"><Icon name="shield" /> {ar.admin.panel}</Link>}
         <button className="acc__row acc__row--danger" onClick={exit}><Icon name="logout" /> {ar.auth.logout}</button>

@@ -1,9 +1,8 @@
-import { categories } from '../../../core/demo/demoData';
 import { Icon } from '../../../shared/icons/Icon';
 import './CategoryStrip.css';
 
 /** شريط تصنيفات أفقي قابل للتمرير. active = id أو '' للكل. */
-export function CategoryStrip({ active, onSelect }) {
+export function CategoryStrip({ categories, active, onSelect }) {
   return (
     <div className="cats" role="tablist" aria-label="التصنيفات">
       <button role="tab" aria-selected={!active} className={`cat ${!active ? 'is-on' : ''}`} onClick={() => onSelect('')}>

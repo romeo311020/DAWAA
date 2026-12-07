@@ -7,6 +7,7 @@ import { ComingSoon } from '../../shared/components/ComingSoon';
 import { Skeleton } from '../../shared/components/Skeleton';
 
 const AdminHome = lazy(() => import('./AdminHome'));
+const PharmaciesPage = lazy(() => import('./pages/PharmaciesPage'));
 
 const links = [
   { to: '/admin', label: 'الرئيسية', icon: 'dashboard', end: true },
@@ -20,6 +21,7 @@ const links = [
   { to: '/admin/audit', label: 'سجل العمليات', icon: 'file' },
 ];
 
+const lazyPage = (path, el) => ({ path, element: <Suspense fallback={<Skeleton style={{ height: 120 }} />}>{el}</Suspense> });
 const soon = (path, title) => ({ path, element: <ComingSoon title={title} phase="المرحلة 6" /> });
 
 /** مسارات لوحة الإدارة: محمية بدور admin فقط. */
@@ -33,7 +35,7 @@ export const adminRoutes = {
   children: [
     { index: true, element: <Suspense fallback={<Skeleton style={{ height: 120 }} />}><AdminHome /></Suspense> },
     soon('users', 'المستخدمون'),
-    soon('pharmacies', 'الصيدليات'),
+    lazyPage('pharmacies', <PharmaciesPage />),
     soon('medicines', 'الأدوية'),
     soon('categories', 'التصنيفات'),
     soon('inventory', 'مراقبة المخزون'),

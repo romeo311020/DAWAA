@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom';
-import { adminStats, pendingPharmacies, recentActivity } from '../../core/demo/demoData';
+import { useQuery } from '@tanstack/react-query';
+import { isFirebaseConfigured } from '../../core/firebase';
+import { fetchPharmaciesByStatus } from '../../core/data/pharmacyService';
+import { adminStats, pendingPharmacies as demoPending, recentActivity } from '../../core/demo/demoData';
 import { Badge } from '../../shared/components/Badge';
-import { Button } from '../../shared/components/Button';
 import { StatCard } from '../../shared/components/StatCard';
 import { Icon } from '../../shared/icons/Icon';
 import '../../shared/components/DataTable.css';
@@ -9,6 +11,10 @@ import './AdminHome.css';
 
 /** رئيسية الإدارة: مؤشرات المنصة + طلبات الصيدليات المعلّقة + آخر النشاط (تجريبي). */
 export default function AdminHome() {
+  const pend = useQuery({ queryKey: ['admin-pharmacies', 'pending'], queryFn: () => fetchPharmaciesByStatus('pending'), enabled: isFirebaseConfigured });
+  const pendingPharmacies = isFirebaseConfigured
+    ? (pend.data || []).slice(0, 5).map((p) => ({ id: p.id, name: p.name, owner: p.private?.licenseNumber || '-', area: p.address?.city || '', date: 'جديد' }))
+    : demoPending;
   return (
     <>
       <h1>لوحة التحكم</h1>
@@ -24,13 +30,13 @@ export default function AdminHome() {
           </div>
           <div className="table-wrap">
             <table className="table">
-              <thead><tr><th>الصيدلية</th><th>المالك</th><th>المنطقة</th><th>التاريخ</th><th /></tr></thead>
+              <thead><tr><th>الصيدلية</th><th>الترخيص</th><th>المنطقة</th><th>التاريخ</th><th /></tr></thead>
               <tbody>
                 {pendingPharmacies.map((p) => (
                   <tr key={p.id}>
                     <td><strong>{p.name}</strong></td><td>{p.owner}</td><td>{p.area}</td>
                     <td><Badge tone="warning">{p.date}</Badge></td>
-                    <td><Button className="btn--sm" disabled>مراجعة</Button></td>
+                    <td><Link to="/admin/pharmacies" className="btn btn--primary btn--sm">مراجعة</Link></td>
                   </tr>
                 ))}
               </tbody>

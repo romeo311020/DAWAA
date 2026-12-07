@@ -13,11 +13,11 @@ export const categories = [
 ];
 
 export const pharmacies = [
-  { id: 'ph1', name: 'صيدلية النور', area: 'مدينة نصر', address: '12 شارع عباس العقاد', phone: '0100 000 0001', hours: '9 ص - 12 م', open: true },
-  { id: 'ph2', name: 'صيدلية الشفاء', area: 'المعادي', address: '7 شارع 9', phone: '0100 000 0002', hours: '24 ساعة', open: true },
-  { id: 'ph3', name: 'صيدلية الأمل', area: 'الدقي', address: '30 شارع التحرير', phone: '0100 000 0003', hours: '10 ص - 11 م', open: true },
-  { id: 'ph4', name: 'صيدلية الحياة', area: 'مصر الجديدة', address: '4 شارع الحجاز', phone: '0100 000 0004', hours: '8 ص - 10 م', open: false },
-  { id: 'ph5', name: 'صيدلية السلام', area: 'الهرم', address: '58 شارع فيصل', phone: '0100 000 0005', hours: '24 ساعة', open: true },
+  { id: 'ph1', geo: { lat: 30.0626, lng: 31.3219 }, name: 'صيدلية النور', area: 'مدينة نصر', address: '12 شارع عباس العقاد', phone: '0100 000 0001', hours: '9 ص - 12 م', open: true },
+  { id: 'ph2', geo: { lat: 29.9602, lng: 31.2569 }, name: 'صيدلية الشفاء', area: 'المعادي', address: '7 شارع 9', phone: '0100 000 0002', hours: '24 ساعة', open: true },
+  { id: 'ph3', geo: { lat: 30.0383, lng: 31.2087 }, name: 'صيدلية الأمل', area: 'الدقي', address: '30 شارع التحرير', phone: '0100 000 0003', hours: '10 ص - 11 م', open: true },
+  { id: 'ph4', geo: { lat: 30.0911, lng: 31.3225 }, name: 'صيدلية الحياة', area: 'مصر الجديدة', address: '4 شارع الحجاز', phone: '0100 000 0004', hours: '8 ص - 10 م', open: false },
+  { id: 'ph5', geo: { lat: 29.9871, lng: 31.2118 }, name: 'صيدلية السلام', area: 'الهرم', address: '58 شارع فيصل', phone: '0100 000 0005', hours: '24 ساعة', open: true },
 ];
 
 export const medicines = [
@@ -67,6 +67,13 @@ export function offersFor(medicineId) {
     pharmacy: pharmacies.find((p) => p.id === pharmacyId),
   }));
 }
+
+// صفوف مخزون تجريبية بنفس شكل pharmacy_inventory
+export const demoInventory = Object.entries(OFFER_TABLE).flatMap(([medicineId, rows]) =>
+  rows.map(([pharmacyId, price, stock]) => ({
+    pharmacyId, medicineId, price, availability: stock === 'available' ? 'in_stock' : stock === 'low' ? 'low' : 'out_of_stock',
+  })),
+);
 
 export const minPrice = (id) => Math.min(...offersFor(id).map((o) => o.price));
 export const categoryOf = (id) => categories.find((c) => c.id === id);

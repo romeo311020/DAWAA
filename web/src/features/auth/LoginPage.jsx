@@ -48,6 +48,10 @@ export default function LoginPage() {
           <Link to="/forgot-password">نسيت كلمة المرور؟</Link>
           <Link to="/register">إنشاء حساب جديد</Link>
         </div>
+        <div className="auth__links">
+          <span className="muted">صاحب صيدلية؟</span>
+          <Link to="/join-pharmacy">قدّم طلب انضمام</Link>
+        </div>
       </AuthShell>
     </GuestOnly>
   );

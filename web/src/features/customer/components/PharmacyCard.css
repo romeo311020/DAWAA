@@ -1,0 +1,12 @@
+.phc {
+  display: flex; gap: var(--space-4); padding: var(--space-4); background: var(--surface);
+  border: 1px solid var(--border); border-radius: var(--radius-lg); border-inline-start: 5px solid var(--primary);
+}
+.phc--out { border-inline-start-color: var(--border); opacity: 0.78; }
+.phc__icon { display: grid; place-items: center; width: 48px; height: 48px; flex: none; border-radius: var(--radius); background: var(--primary-soft); color: var(--primary); }
+.phc__body { flex: 1; min-width: 0; display: grid; gap: 6px; }
+.phc__top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); flex-wrap: wrap; }
+.phc__line { display: flex; align-items: center; gap: 6px; font-size: 0.88rem; color: var(--text-muted); }
+.phc__stock { display: flex; align-items: center; gap: var(--space-3); }
+.phc__stock strong { color: var(--primary); font-size: 1.1rem; }
+.phc__actions { display: flex; gap: var(--space-2); flex-wrap: wrap; margin-block-start: 4px; }
