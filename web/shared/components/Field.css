@@ -1,9 +1,0 @@
-.field { display: grid; gap: var(--space-1); }
-.field__label { font-size: 0.9rem; font-weight: 700; }
-.field__input {
-  min-height: 44px; padding-inline: var(--space-3);
-  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
-}
-.field__input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
-.field__error { color: var(--danger); font-size: 0.85rem; }
