@@ -1,0 +1,9 @@
+.locbar {
+  display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; padding: var(--space-4);
+  background: var(--accent-soft); border: 1px solid var(--accent); border-radius: var(--radius-lg);
+}
+.locbar--ok { background: var(--primary-soft); border-color: var(--primary); }
+.locbar__icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--radius); background: var(--accent); color: var(--on-accent); }
+.locbar--ok .locbar__icon { background: var(--primary); color: var(--on-primary); }
+.locbar__text { flex: 1; min-width: 200px; display: grid; }
+.locbar__text .muted { font-size: 0.85rem; }

@@ -1,0 +1,19 @@
+.nb { display: grid; gap: var(--space-4); }
+.nb__search { position: relative; }
+.nb__input {
+  display: flex; align-items: center; gap: var(--space-3); min-height: 52px; padding-inline: var(--space-4);
+  background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius); color: var(--text-muted);
+}
+.nb__input:focus-within { border-color: var(--primary); }
+.nb__input input { flex: 1; min-width: 0; border: 0; background: transparent; outline: none; color: var(--text); }
+.nb__input button { display: grid; place-items: center; width: 30px; height: 30px; border: 0; border-radius: 8px; background: var(--surface-2); color: var(--text-muted); }
+.nb__sug {
+  position: absolute; inset-inline: 0; top: calc(100% + 6px); z-index: 5; margin: 0; padding: var(--space-1); list-style: none;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-md);
+}
+.nb__sug button { width: 100%; padding: var(--space-3); border: 0; border-radius: var(--radius-sm); background: transparent; text-align: start; color: var(--text); }
+.nb__sug button:hover { background: var(--primary-soft); }
+.nb__filters { display: flex; gap: var(--space-2); flex-wrap: wrap; align-items: center; }
+.nb__chip { min-height: 36px; padding-inline: var(--space-4); border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text-muted); font-weight: 700; }
+.nb__chip.is-on { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.nb__chip[disabled] { opacity: 0.5; cursor: not-allowed; }

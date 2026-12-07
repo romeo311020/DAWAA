@@ -1,0 +1,11 @@
+.how { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
+.how__step {
+  position: relative; display: grid; gap: var(--space-2); padding: var(--space-5); color: var(--primary);
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden;
+}
+.how__step h3 { color: var(--text); }
+.how__no {
+  position: absolute; inset-block-start: -8px; inset-inline-end: 12px; font-size: 4.5rem; font-weight: 700; line-height: 1;
+  color: var(--surface-2); z-index: 0;
+}
+.how__step > *:not(.how__no) { position: relative; z-index: 1; }
