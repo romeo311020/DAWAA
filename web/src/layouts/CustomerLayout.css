@@ -1,44 +1,58 @@
-/* تخطيط العميل: شريط سفلي على الموبايل، وشريط داكن علوي على الشاشات الكبيرة */
+/* تخطيط العميل: هيدر زجاجي داكن + شريط تنقل عائم على الموبايل */
 .on-bar { color: var(--bar-text); }
-.cust { min-height: 100dvh; display: flex; flex-direction: column; padding-bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom)); }
+.cust { min-height: 100dvh; display: flex; flex-direction: column; padding-bottom: calc(var(--bottom-nav-h) + 22px + env(safe-area-inset-bottom)); }
 .cust__main { flex: 1; width: 100%; padding-block: var(--space-5); }
+
 .cust__top {
-  position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between;
   height: var(--topbar-h); padding-inline: var(--space-4);
-  background: var(--bar); border-bottom: 3px solid var(--primary);
+}
+/* الخلفية الزجاجية على عنصر زائف: backdrop-filter على الهيدر نفسه يكسر position:fixed للشريط السفلي */
+.cust__top::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; background: color-mix(in srgb, var(--bar) 88%, transparent);
+  -webkit-backdrop-filter: saturate(160%) blur(16px); backdrop-filter: saturate(160%) blur(16px);
+}
+.cust__top::after {
+  content: ''; position: absolute; inset-inline: 0; bottom: 0; height: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--volt) 50%, var(--accent));
 }
 .cust__actions { display: flex; gap: var(--space-2); align-items: center; }
 
+/* ---- موبايل: شريط عائم ---- */
 .tabs {
-  position: fixed; inset-inline: 0; bottom: 0; z-index: 20; display: grid; grid-template-columns: repeat(5, 1fr);
-  height: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom);
-  background: var(--bar); border-top: 3px solid var(--primary);
+  position: fixed; z-index: 30; inset-inline: 10px; bottom: calc(10px + env(safe-area-inset-bottom));
+  display: grid; grid-template-columns: repeat(5, 1fr); height: var(--bottom-nav-h); padding: 6px;
+  background: color-mix(in srgb, var(--bar) 92%, transparent); border-radius: 24px;
+  border: 1px solid rgb(255 255 255 / 0.09);
+  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+  box-shadow: 0 14px 40px rgb(0 0 0 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.06);
 }
 .tab {
-  position: relative; display: grid; place-content: center; justify-items: center; gap: 2px;
-  font-size: 0.74rem; color: var(--bar-muted); transition: color var(--dur) var(--ease);
+  position: relative; display: grid; place-content: center; justify-items: center; gap: 3px; border-radius: 18px;
+  font-size: 0.7rem; font-weight: 700; color: var(--bar-muted);
+  transition: color var(--dur) var(--ease), background var(--dur) var(--ease), transform var(--dur) var(--spring);
 }
 .tab:hover { text-decoration: none; color: var(--bar-text); }
-.tab__icon { position: relative; display: grid; place-items: center; }
+.tab:active { transform: scale(0.92); }
+.tab__icon { position: relative; display: grid; place-items: center; transition: transform 320ms var(--spring); }
 .tab__count {
-  position: absolute; top: -6px; inset-inline-end: -10px; min-width: 18px; height: 18px; padding-inline: 4px;
-  display: grid; place-items: center; border-radius: 9px; font-size: 0.68rem; font-weight: 700;
-  background: var(--accent); color: var(--on-accent);
+  position: absolute; top: -7px; inset-inline-end: -11px; min-width: 19px; height: 19px; padding-inline: 5px;
+  display: grid; place-items: center; border-radius: 10px; font-size: 0.68rem; font-weight: 700;
+  background: var(--grad-accent); color: var(--on-accent); box-shadow: 0 0 0 2px var(--bar);
 }
-.tab.active { color: var(--bar-text); font-weight: 700; }
-.tab.active::before {
-  content: ''; position: absolute; top: -3px; inset-inline: 22%; height: 3px; background: var(--accent);
-}
-.tab.active .tab__icon { color: var(--primary-hover); }
+.tab.active { color: var(--volt-ink); background: var(--volt); box-shadow: 0 6px 18px rgb(198 244 50 / 0.35); }
+.tab.active .tab__icon { transform: translateY(-1px) scale(1.12); }
 
+/* ---- ديسكتوب: تبويبات في الهيدر ---- */
 @media (min-width: 900px) {
   .cust { padding-bottom: 0; }
-  .cust__top { display: grid; grid-template-columns: auto 1fr auto; gap: var(--space-5); padding-inline: var(--space-6); }
+  .cust__top { display: grid; grid-template-columns: 1fr auto 1fr; gap: var(--space-5); padding-inline: var(--space-6); }
+  .cust__actions { justify-self: end; }
   .tabs {
-    position: static; display: flex; gap: var(--space-1); height: auto; padding: 0; background: none;
-    border: 0; justify-self: center; align-self: stretch;
+    position: static; display: flex; gap: 4px; height: auto; padding: 5px; justify-self: center;
+    border-radius: 16px; background: rgb(255 255 255 / 0.06); box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none;
   }
-  .tab { grid-auto-flow: column; align-content: center; gap: var(--space-2); padding-inline: var(--space-5); font-size: 0.98rem; }
-  .tab.active { background: var(--bar-2); }
-  .tab.active::before { top: auto; bottom: -3px; inset-inline: 0; }
+  .tab { grid-auto-flow: column; align-content: center; gap: var(--space-2); padding: 9px 18px; border-radius: 12px; font-size: 0.95rem; }
+  .tab:hover { background: rgb(255 255 255 / 0.08); }
+  .tab.active { box-shadow: none; }
 }

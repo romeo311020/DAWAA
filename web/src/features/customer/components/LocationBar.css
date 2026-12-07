@@ -1,9 +1,10 @@
 .locbar {
-  display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; padding: var(--space-4);
-  background: var(--accent-soft); border: 1px solid var(--accent); border-radius: var(--radius-lg);
+  position: relative; overflow: hidden; display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; padding: var(--space-4) var(--space-5);
+  background: linear-gradient(120deg, var(--accent-soft), var(--surface)); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: var(--radius-lg);
 }
-.locbar--ok { background: var(--primary-soft); border-color: var(--primary); }
-.locbar__icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--radius); background: var(--accent); color: var(--on-accent); }
-.locbar--ok .locbar__icon { background: var(--primary); color: var(--on-primary); }
+.locbar--ok { background: linear-gradient(120deg, var(--primary-soft), var(--surface)); border-color: color-mix(in srgb, var(--primary) 45%, transparent); }
+.locbar__icon { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 16px; background: var(--grad-accent); color: var(--on-accent); animation: pulse-ring 2.4s ease-out infinite; }
+.locbar--ok .locbar__icon { background: var(--grad-primary); color: var(--on-primary); animation: none; }
+@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 50%, transparent); } 100% { box-shadow: 0 0 0 16px transparent; } }
 .locbar__text { flex: 1; min-width: 200px; display: grid; }
 .locbar__text .muted { font-size: 0.85rem; }

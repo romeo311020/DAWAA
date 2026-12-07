@@ -1,5 +1,5 @@
 .card {
-  background: var(--surface); border: 1px solid var(--border);
+  position: relative; background: var(--surface); border: 1px solid var(--border);
   border-radius: var(--radius-lg); padding: var(--space-5); box-shadow: var(--shadow-sm);
-  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease);
 }

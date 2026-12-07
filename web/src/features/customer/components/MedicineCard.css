@@ -1,24 +1,31 @@
 .med {
-  position: relative; display: grid; gap: var(--space-2); padding: var(--space-4); color: var(--text);
-  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
-  overflow: hidden; transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease);
+  position: relative; display: grid; gap: var(--space-2); padding: var(--space-5); color: var(--text); overflow: hidden; isolation: isolate;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);
+  transition: transform 320ms var(--spring), box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease);
 }
 .med::before {
-  content: ''; position: absolute; inset-inline: 0; top: 0; height: 4px; background: var(--primary);
-  transform: scaleX(0); transform-origin: right; transition: transform 240ms var(--ease);
+  content: ''; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity var(--dur) var(--ease);
+  background: radial-gradient(260px 160px at 100% 0%, var(--glow-1), transparent 70%);
 }
-.med:hover { text-decoration: none; transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--primary); }
-.med:hover::before { transform: scaleX(1); }
+.med::after {
+  content: ''; position: absolute; inset-inline: 0; bottom: 0; height: 4px; transform: scaleX(0); transform-origin: right;
+  background: linear-gradient(90deg, var(--primary), var(--volt)); transition: transform 360ms var(--ease);
+}
+.med:hover { text-decoration: none; color: var(--text); transform: translateY(-6px); box-shadow: var(--shadow-md); border-color: var(--primary); }
+.med:hover::before { opacity: 1; }
+.med:hover::after { transform: scaleX(1); }
+.med:active { transform: translateY(-2px) scale(0.99); }
 .med__top { display: flex; align-items: center; justify-content: space-between; }
 .med__icon {
-  display: grid; place-items: center; width: 46px; height: 46px; border-radius: var(--radius);
-  background: var(--primary-soft); color: var(--primary);
+  display: grid; place-items: center; width: 54px; height: 54px; border-radius: 16px; transform: rotate(-6deg);
+  background: var(--grad-primary); color: var(--on-primary); box-shadow: var(--shadow-glow); transition: transform 320ms var(--spring);
 }
-.med__name { font-size: 1.15rem; }
+.med:hover .med__icon { transform: rotate(4deg) scale(1.08); }
+.med__name { font-size: 1.25rem; margin-block-start: var(--space-2); }
 .med__generic { font-size: 0.88rem; margin-block-start: -6px; }
 .med__tags { gap: var(--space-2); }
 .med__foot {
-  display: flex; align-items: baseline; justify-content: space-between; margin-block-start: var(--space-2);
-  padding-block-start: var(--space-3); border-top: 1px dashed var(--border); font-size: 0.85rem;
+  display: flex; align-items: baseline; justify-content: space-between; margin-block-start: var(--space-3);
+  padding-block-start: var(--space-3); border-top: 1px dashed var(--border-strong); font-size: 0.85rem;
 }
-.med__price { color: var(--primary); font-size: 1.2rem; }
+.med__price { color: var(--primary); font-size: 1.4rem; letter-spacing: -0.01em; }

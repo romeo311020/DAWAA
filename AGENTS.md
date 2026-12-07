@@ -37,3 +37,8 @@ web/src/
     admin-panel/     لوحة الإدارة
     pharmacy-panel/  لوحة الصيدلية
 ```
+
+## الهوية البصرية (v6)
+- أخضر زمردي + فولت ليموني للإبراز + برتقالي للأزرار الرئيسية + أسطح داكنة؛ كل الألوان في `web/src/shared/styles/tokens.css`.
+- الزوم ممنوع: viewport meta + `touch-action` في base.css + `core/utils/lockZoom.js` + حقول بحجم 16px.
+- حركة: ظهور متتابع (`.stagger`) وعدّاد أرقام (`CountUp`) ويحترمان تقليل الحركة.

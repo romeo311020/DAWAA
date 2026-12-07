@@ -15,7 +15,7 @@
 .cart__rm:hover { background: var(--danger-soft); }
 .cart__sum {
   display: flex; justify-content: space-between; align-items: center; padding: var(--space-4); margin-block-end: var(--space-3);
-  background: var(--bar); color: var(--bar-text); border-radius: var(--radius); font-size: 1.1rem;
-  border-inline-start: 5px solid var(--accent);
+  background: linear-gradient(120deg, var(--bar), var(--bar-2)); color: var(--bar-text); border-radius: var(--radius-lg); font-size: 1.1rem;
+  border-inline-start: 6px solid var(--volt); box-shadow: var(--shadow-md);
 }
 .cart__sum strong { font-size: 1.5rem; }

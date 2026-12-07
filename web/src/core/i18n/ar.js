@@ -35,7 +35,7 @@ export const ar = {
     medicines: 'الأدوية',
     nearby: 'القريبة',
     cart: 'السلة',
-    categories: 'الأنواع والوصف',
+    categories: 'الأنواع',
     account: 'حسابي',
   },
 

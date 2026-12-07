@@ -1,6 +1,6 @@
 .acc { max-width: 560px; margin-inline: auto; display: grid; gap: var(--space-4); }
 .acc__card { display: flex; align-items: center; gap: var(--space-4); border-inline-start: 6px solid var(--primary); }
-.acc__avatar { display: grid; place-items: center; width: 64px; height: 64px; border-radius: var(--radius-lg); background: var(--primary-soft); color: var(--primary); transform: skewX(-6deg); }
+.acc__avatar { display: grid; place-items: center; width: 64px; height: 64px; border-radius: var(--radius-lg); background: var(--grad-primary); color: var(--on-primary); transform: rotate(-6deg); box-shadow: var(--shadow-glow); }
 .acc__list { padding: var(--space-2); display: grid; }
 .acc__row {
   display: flex; align-items: center; gap: var(--space-3); width: 100%; padding: var(--space-3) var(--space-4);

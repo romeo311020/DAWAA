@@ -66,7 +66,7 @@ export default function HomePage() {
           {[0, 1, 2, 3].map((i) => <Skeleton key={i} style={{ height: 190 }} />)}
         </div>
       ) : list.length ? (
-        <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(230px, 1fr))' }}>
+        <div className="grid stagger" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))' }}>
           {list.map((m) => <MedicineCard key={m.id} medicine={m} category={categoryOf(m.category)} summary={summary(m.id)} />)}
         </div>
       ) : (
@@ -81,7 +81,7 @@ export default function HomePage() {
         <Link to="/nearby">عرض الكل مع التوفر <Icon name="chevron-left" size={16} /></Link>
       </div>
       <LocationBar />
-      <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', marginBlockStart: 12 }}>
+      <div className="grid stagger" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', marginBlockStart: 12 }}>
         {nearest.map((r) => <PharmacyCard key={r.pharmacy.id} {...r} />)}
       </div>
 

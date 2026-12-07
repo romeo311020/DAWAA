@@ -1,104 +1,130 @@
-/* ===== Design Tokens =====
-   الهوية: ملعب أخضر + شريط علوي داكن + لمسة برتقالية (طابع رياضي على طريقة يلا رياضة).
+/* ===== NOVARA Design Tokens =====
+   الهوية: أخضر زمردي (ملعب) + فولت ليموني للإبراز + برتقالي للأزرار الرئيسية + أسطح داكنة عميقة.
    كل ألوان المشروع تأتي من هنا فقط، ولا تُكتب ألوان ثابتة داخل المكونات. */
 
 /* ---------- الثيم الفاتح ---------- */
 :root,
 [data-theme='light'] {
-  --bg: #f3f5f1;
-  --surface: #fffefa;
-  --surface-2: #edf1eb;
-  --border: #d4ddd4;
-  --text: #18251d;
-  --text-muted: #637168;
+  --bg: #edf3ee;
+  --surface: #ffffff;
+  --surface-2: #f1f6f2;
+  --surface-3: #e3ece5;
+  --border: #d8e3db;
+  --border-strong: #b7c9bd;
+  --text: #07160e;
+  --text-muted: #55695d;
 
-  --primary: #0b704a;
-  --primary-hover: #095b3d;
-  --primary-soft: #e0eee6;
+  --primary: #008a50;
+  --primary-hover: #00743f;
+  --primary-soft: #d6f4e4;
   --on-primary: #ffffff;
+  --grad-primary: linear-gradient(135deg, #00b56b 0%, #008a50 100%);
 
-  --accent: #d96d3c;
-  --accent-soft: #f8e9df;
+  --accent: #e8530e;
+  --accent-soft: #ffe8da;
   --on-accent: #ffffff;
+  --grad-accent: linear-gradient(135deg, #ff7a2f 0%, #e8530e 100%);
 
-  --bar: #14231b;
-  --bar-2: #203229;
-  --bar-text: #f3f5ef;
-  --bar-muted: #abb9ad;
+  --volt: #c6f432;
+  --volt-ink: #172400;
 
-  --hero-a: #287354;
-  --hero-b: #174b37;
+  --bar: #061510;
+  --bar-2: #0f261b;
+  --bar-text: #f1f8f3;
+  --bar-muted: #8fa89a;
 
-  --success: #167447;
-  --success-soft: #e1f0e7;
-  --warning: #99621c;
-  --warning-soft: #f6edda;
-  --danger: #ad453d;
-  --danger-soft: #f6e8e4;
+  --hero-a: #00a863;
+  --hero-b: #03321f;
+  --hero-c: #021b11;
+
+  --success: #00753f;
+  --success-soft: #d6f4e4;
+  --warning: #965300;
+  --warning-soft: #fff0cc;
+  --danger: #b3261e;
+  --danger-soft: #fde3e0;
   --on-danger: #ffffff;
 
-  --shadow-sm: 0 2px 6px rgb(24 37 29 / 0.06);
-  --shadow-md: 0 16px 36px rgb(24 37 29 / 0.12);
+  --glow-1: rgb(0 181 107 / 0.16);
+  --glow-2: rgb(198 244 50 / 0.16);
+
+  --shadow-sm: 0 1px 2px rgb(6 21 16 / 0.06), 0 2px 8px rgb(6 21 16 / 0.05);
+  --shadow-md: 0 4px 12px rgb(6 21 16 / 0.08), 0 18px 40px rgb(6 21 16 / 0.12);
+  --shadow-glow: 0 8px 28px rgb(0 181 107 / 0.35);
 }
 
 /* ---------- الثيم الغامق ---------- */
 [data-theme='dark'] {
-  --bg: #101612;
-  --surface: #18211b;
-  --surface-2: #202b24;
-  --border: #344238;
-  --text: #f0f3ed;
-  --text-muted: #a7b3a8;
+  --bg: #040b07;
+  --surface: #0b1710;
+  --surface-2: #112019;
+  --surface-3: #182b21;
+  --border: #1c3126;
+  --border-strong: #2b4a39;
+  --text: #edf7f0;
+  --text-muted: #8ba296;
 
-  --primary: #65c58d;
-  --primary-hover: #7bd69f;
-  --primary-soft: #203b2b;
-  --on-primary: #102116;
+  --primary: #2ee58d;
+  --primary-hover: #66f2ac;
+  --primary-soft: #0e3322;
+  --on-primary: #02170c;
+  --grad-primary: linear-gradient(135deg, #3cf29a 0%, #12bd6a 100%);
 
-  --accent: #ed9465;
-  --accent-soft: #3c2a20;
-  --on-accent: #27170f;
+  --accent: #ff7b3e;
+  --accent-soft: #3a1c0d;
+  --on-accent: #1d0a00;
+  --grad-accent: linear-gradient(135deg, #ff9456 0%, #ff6a2b 100%);
 
-  --bar: #0a120d;
-  --bar-2: #142019;
-  --bar-text: #f0f3ed;
-  --bar-muted: #9eada1;
+  --volt: #cdfc3a;
+  --volt-ink: #172400;
 
-  --hero-a: #286c4b;
-  --hero-b: #153d2d;
+  --bar: #030a06;
+  --bar-2: #0c1b13;
+  --bar-text: #edf7f0;
+  --bar-muted: #7f988b;
 
-  --success: #70cb94;
-  --success-soft: #203b2b;
-  --warning: #e1b86d;
-  --warning-soft: #3b3020;
-  --danger: #ec8c7f;
-  --danger-soft: #402522;
-  --on-danger: #291311;
+  --hero-a: #0d8a52;
+  --hero-b: #05301d;
+  --hero-c: #02150c;
 
-  --shadow-sm: 0 2px 8px rgb(0 0 0 / 0.2);
-  --shadow-md: 0 16px 36px rgb(0 0 0 / 0.34);
+  --success: #4eeb9d;
+  --success-soft: #0e3322;
+  --warning: #ffcb5c;
+  --warning-soft: #362a0b;
+  --danger: #ff8a7d;
+  --danger-soft: #3c1511;
+  --on-danger: #2a0b08;
+
+  --glow-1: rgb(46 229 141 / 0.12);
+  --glow-2: rgb(205 252 58 / 0.07);
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.5), 0 2px 8px rgb(0 0 0 / 0.3);
+  --shadow-md: 0 4px 12px rgb(0 0 0 / 0.5), 0 18px 40px rgb(0 0 0 / 0.5);
+  --shadow-glow: 0 8px 30px rgb(46 229 141 / 0.28);
 }
 
 /* ---------- ثوابت مشتركة ---------- */
 :root {
   --font: 'Abd Elrady Pro', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
 
-  --radius-sm: 5px;
-  --radius: 8px;
-  --radius-lg: 12px;
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 26px;
 
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
   --space-5: 24px;
-  --space-6: 32px;
-  --space-7: 48px;
+  --space-6: 36px;
+  --space-7: 56px;
 
-  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --dur: 180ms;
+  --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur: 200ms;
 
-  --bottom-nav-h: 64px;
-  --sidebar-w: 256px;
-  --topbar-h: 62px;
+  --bottom-nav-h: 72px;
+  --sidebar-w: 264px;
+  --topbar-h: 66px;
 }

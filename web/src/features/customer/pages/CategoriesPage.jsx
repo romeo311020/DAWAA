@@ -19,7 +19,7 @@ export default function CategoriesPage() {
   return (
     <>
       <div className="section-title" style={{ marginBlockStart: 0 }}><h2>الأنواع والوصف</h2></div>
-      <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))' }}>
+      <div className="grid stagger" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))' }}>
         {categories.map((c) => {
           const n = medicines.filter((m) => m.category === c.id).length;
           return (

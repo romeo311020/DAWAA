@@ -83,7 +83,7 @@ export default function NearbyPage() {
       {loading ? (
         <div className="grid"><Skeleton style={{ height: 120 }} /><Skeleton style={{ height: 120 }} /></div>
       ) : list.length ? (
-        <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))' }}>
+        <div className="grid stagger" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))' }}>
           {list.map((r) => (
             <PharmacyCard
               key={r.pharmacy.id}

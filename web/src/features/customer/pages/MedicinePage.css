@@ -3,7 +3,7 @@
   display: flex; align-items: center; gap: var(--space-5); padding: var(--space-5);
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); border-inline-start: 6px solid var(--primary);
 }
-.mp__icon { display: grid; place-items: center; width: 72px; height: 72px; flex: none; border-radius: var(--radius-lg); background: var(--primary-soft); color: var(--primary); transform: skewX(-6deg); }
+.mp__icon { display: grid; place-items: center; width: 72px; height: 72px; flex: none; border-radius: var(--radius-lg); background: var(--primary-soft); color: var(--primary); transform: rotate(-6deg); background: var(--grad-primary); color: var(--on-primary); box-shadow: var(--shadow-glow); }
 .mp__about { margin-block-start: var(--space-4); color: var(--text-muted); max-width: 70ch; }
 .offers { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
 .offer {

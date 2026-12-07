@@ -1,8 +1,9 @@
-.table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); }
+.table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
 .table { width: 100%; border-collapse: collapse; min-width: 520px; }
 .table th {
-  text-align: start; padding: var(--space-3) var(--space-4); font-size: 0.82rem; color: var(--bar-text);
-  background: var(--bar); white-space: nowrap;
+  text-align: start; padding: var(--space-3) var(--space-4); font-size: 0.8rem; letter-spacing: 0.04em; color: var(--bar-text);
+  background: linear-gradient(120deg, var(--bar), var(--bar-2)); white-space: nowrap;
 }
 .table td { padding: var(--space-3) var(--space-4); border-top: 1px solid var(--border); }
-.table tbody tr:hover { background: var(--surface-2); }
+.table tbody tr { transition: background var(--dur) var(--ease); }
+.table tbody tr:hover { background: var(--primary-soft); }
