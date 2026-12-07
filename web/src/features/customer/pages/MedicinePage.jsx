@@ -8,18 +8,22 @@ import { Button } from '../../../shared/components/Button';
 import { CenterState } from '../../../shared/components/CenterState';
 import { Icon } from '../../../shared/icons/Icon';
 import { LoginGate } from '../components/LoginGate';
+import { Notice } from '../../../shared/components/Notice';
+import NotConfiguredPage from '../../system/NotConfiguredPage';
 import './MedicinePage.css';
 
 /** تفاصيل دواء: معلومات تعريفية + جدول العروض في الصيدليات (مرتبة بالسعر). */
 export default function MedicinePage() {
   const { id } = useParams();
   const add = useCartStore((s) => s.add);
-  const { medicineById, categoryOf, offersFor, loading, needsLogin } = useMarket();
+  const { medicineById, categoryOf, offersFor, loading, needsLogin, needsConfiguration, error } = useMarket();
   const coords = useLocationStore((s) => s.coords);
   const medicine = medicineById(id);
 
+  if (needsConfiguration) return <NotConfiguredPage />;
   if (needsLogin) return <LoginGate />;
   if (loading) return <div className="center-state" aria-busy="true"><span className="muted">جارٍ التحميل…</span></div>;
+  if (error) return <Notice icon="alert">تعذّر تحميل بيانات الدواء من قاعدة البيانات.</Notice>;
 
   if (!medicine) {
     return (

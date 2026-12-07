@@ -2,7 +2,6 @@
 export const ar = {
   appName: 'دوائي',
   tagline: 'ابحث عن دوائك، وقارن الأسعار، واعرف أقرب صيدلية.',
-  medicalDisclaimer: 'المعلومات المعروضة للتعريف فقط ولا تغني عن استشارة الطبيب أو الصيدلي.',
 
   // حقوق التصميم والإدارة: تظهر أسفل كل الصفحات
   credits: {
@@ -10,6 +9,25 @@ export const ar = {
     dev_en: 'Development: Romany Garges || Garges Maged',
     platform: 'تطوير منصة NOVARA',
     profileUrl: 'https://romeo311020.github.io/Romany-Profile/',
+    sectionTitleAr: 'تم التطوير بواسطة',
+    sectionTitleEn: 'Developed By',
+    contactTitle: 'تواصل معنا',
+    pageLink: 'المطورون والتواصل',
+    pageHint: 'تعرف على فريق التطوير وطرق التواصل',
+    backToAccount: 'رجوع إلى حسابي',
+    romanyName: 'المهندس روماني جرجس',
+    gargesName: 'جرجس مجيد',
+    portfolio: 'Portfolio',
+    whatsapp: 'تواصل عبر واتساب',
+    gargesUsername: '@Garges.1g1',
+    copyNumber: 'نسخ الرقم',
+    copied: 'تم نسخ الرقم',
+    copyright: '© 2026 All Rights Reserved.',
+    care: 'Developed with care by Romany Garges & Garges Maged.',
+    phones: [
+      { display: '01027675035', whatsapp: '201027675035' },
+      { display: '01286716976', whatsapp: '201286716976' },
+    ],
   },
 
 
@@ -27,9 +45,14 @@ export const ar = {
     login: 'تسجيل الدخول',
     register: 'إنشاء حساب',
     logout: 'تسجيل الخروج',
-    email: 'البريد الإلكتروني',
-    password: 'كلمة المرور',
     name: 'الاسم',
+    phone: 'رقم الهاتف',
+    phoneHint: 'أدخل رقم هاتف مصري مثل 01012345678',
+    verificationCode: 'رمز التحقق',
+    sendCode: 'إرسال رمز التحقق',
+    verifyCode: 'تأكيد الرمز',
+    resendCode: 'إعادة إرسال الرمز',
+    changePhone: 'تغيير الرقم',
   },
 
   guard: {
@@ -45,6 +68,5 @@ export const ar = {
   pharmacy: { panel: 'لوحة الصيدلية' },
   admin: { panel: 'لوحة الإدارة' },
 
-  demoNotice: 'تعرض الصفحة بيانات تجريبية إلى حين ربط قاعدة البيانات.',
   soon: (phase) => `هذه الصفحة تُبنى في ${phase}.`,
 };

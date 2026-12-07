@@ -48,6 +48,11 @@ export async function fetchOwnInventory(pharmacyId) {
   return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
 }
 
+export async function fetchOwnOrders(pharmacyId) {
+  const snap = await getDocs(query(collection(db, 'orders'), where('pharmacyId', '==', pharmacyId), orderBy('createdAt', 'desc'), limit(100)));
+  return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+}
+
 export const availabilityFor = (qty) => (qty <= 0 ? 'out_of_stock' : qty < 10 ? 'low' : 'in_stock');
 
 /** إضافة صنف جديد (المعرّف pharmacyId_medicineId كما تشترط القواعد). */

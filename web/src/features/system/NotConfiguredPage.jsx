@@ -6,8 +6,8 @@ export default function NotConfiguredPage() {
   return (
     <CenterState title={ar.guard.notConfiguredTitle}>
       <p className="muted" style={{ maxWidth: 460 }}>
-        أضف إعدادات مشروع Firebase (محليًا في <code dir="ltr">web/.env.local</code>، وعلى GitHub في Actions Variables)
-        ثم أعد التشغيل أو النشر.
+        انسخ <code dir="ltr">web/.env.example</code> إلى <code dir="ltr">web/.env.local</code> واملأ إعدادات مشروع Firebase.
+        وعلى GitHub أضف القيم نفسها إلى Actions Variables ثم أعد التشغيل أو النشر.
       </p>
     </CenterState>
   );

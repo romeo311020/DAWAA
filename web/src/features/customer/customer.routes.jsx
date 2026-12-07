@@ -11,12 +11,12 @@ const JoinPharmacyPage = lazy(() => import('./pages/JoinPharmacyPage'));
 const CartPage = lazy(() => import('./pages/CartPage'));
 const CategoriesPage = lazy(() => import('./pages/CategoriesPage'));
 const AccountPage = lazy(() => import('./pages/AccountPage'));
+const DevelopersPage = lazy(() => import('./pages/DevelopersPage'));
 const LoginPage = lazy(() => import('../auth/LoginPage'));
 const RegisterPage = lazy(() => import('../auth/RegisterPage'));
-const ForgotPasswordPage = lazy(() => import('../auth/ForgotPasswordPage'));
 const page = (el) => <Suspense fallback={<Skeleton style={{ height: 160 }} />}>{el}</Suspense>;
 
-/** مسارات واجهة العميل (والصفحات العامة). البيانات من Firestore عبر core/data، وتعود لبيانات تجريبية إذا لم يُضبط Firebase. */
+/** مسارات واجهة العميل (والصفحات العامة). بيانات السوق تُقرأ من Firestore. */
 export const customerRoutes = {
   path: '/',
   element: <CustomerLayout />,
@@ -28,9 +28,9 @@ export const customerRoutes = {
     { path: 'cart', element: page(<CartPage />) },
     { path: 'categories', element: page(<CategoriesPage />) },
     { path: 'account', element: page(<AccountPage />) },
+    { path: 'developers', element: page(<DevelopersPage />) },
     { path: 'login', element: page(<LoginPage />) },
     { path: 'register', element: page(<RegisterPage />) },
-    { path: 'forgot-password', element: page(<ForgotPasswordPage />) },
     { path: 'forbidden', element: <ForbiddenPage /> },
     { path: '*', element: <NotFoundPage /> },
   ],

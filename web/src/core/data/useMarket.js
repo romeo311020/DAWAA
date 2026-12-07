@@ -13,7 +13,7 @@ const STOCK = { in_stock: 'available', low: 'low', out_of_stock: 'out' };
 export function useMarket() {
   // قواعد Firestore تشترط تسجيل الدخول لقراءة الكتالوج والصيدليات
   const { user, loading: authLoading } = useAuthStore();
-  const enabled = !isFirebaseConfigured || Boolean(user);
+  const enabled = isFirebaseConfigured && Boolean(user);
   const cats = useQuery({ queryKey: ['categories'], queryFn: fetchCategories, enabled });
   const meds = useQuery({ queryKey: ['medicines'], queryFn: fetchMedicines, enabled });
   const phs = useQuery({ queryKey: ['pharmacies'], queryFn: fetchPharmacies, enabled });
@@ -48,7 +48,8 @@ export function useMarket() {
     medicineById: (id) => medicines.find((m) => m.id === id),
     categoryOf: (id) => categories.find((c) => c.id === id),
     needsLogin: isFirebaseConfigured && !authLoading && !user,
-    loading: authLoading || cats.isLoading || meds.isLoading || phs.isLoading || inv.isLoading,
+    needsConfiguration: !isFirebaseConfigured,
+    loading: authLoading || (enabled && (cats.isLoading || meds.isLoading || phs.isLoading || inv.isLoading)),
     error: cats.error || meds.error || phs.error || inv.error,
   };
 }

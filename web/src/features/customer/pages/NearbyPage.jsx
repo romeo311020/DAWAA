@@ -9,13 +9,15 @@ import { Icon } from '../../../shared/icons/Icon';
 import { LocationBar } from '../components/LocationBar';
 import { PharmacyCard } from '../components/PharmacyCard';
 import { LoginGate } from '../components/LoginGate';
+import { Notice } from '../../../shared/components/Notice';
+import NotConfiguredPage from '../../system/NotConfiguredPage';
 import './NearbyPage.css';
 
 const RADII = [0, 2, 5, 10];
 
 /** الصيدليات القريبة: حسب موقعك، مع معرفة هل الدواء المطلوب متوفر في كل صيدلية. */
 export default function NearbyPage() {
-  const { medicines, pharmacies, offersFor, loading, needsLogin } = useMarket();
+  const { medicines, pharmacies, offersFor, loading, needsLogin, needsConfiguration, error } = useMarket();
   const coords = useLocationStore((s) => s.coords);
   const add = useCartStore((s) => s.add);
   const [q, setQ] = useState('');
@@ -30,6 +32,7 @@ export default function NearbyPage() {
 
   const offers = picked ? offersFor(picked.id) : null;
   const list = rankPharmacies({ pharmacies, coords, offers, radiusKm: radius });
+  if (needsConfiguration) return <NotConfiguredPage />;
   if (needsLogin) return <LoginGate />;
   const found = picked ? list.filter((r) => r.state && r.state !== 'out').length : 0;
 
@@ -37,6 +40,8 @@ export default function NearbyPage() {
     <div className="nb">
       <div className="section-title" style={{ marginBlockStart: 0 }}><h2>الصيدليات القريبة</h2></div>
       <LocationBar />
+
+      {error && <Notice icon="alert">تعذّر تحميل الصيدليات من قاعدة البيانات.</Notice>}
 
       <div className="nb__search">
         <label className="nb__input">

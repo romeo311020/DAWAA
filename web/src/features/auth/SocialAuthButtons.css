@@ -1,0 +1,18 @@
+.auth-social { display: grid; gap: var(--space-3); }
+.auth-social__divider { display: flex; align-items: center; gap: var(--space-3); color: var(--text-muted); font-size: 0.9rem; }
+.auth-social__divider::before,
+.auth-social__divider::after { content: ''; flex: 1; border-block-start: 1px solid var(--border); }
+.auth-social__buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.auth-social__button {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-width: 0; min-height: 44px; padding-inline: var(--space-3);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); color: var(--text); font: inherit; font-weight: 700;
+  cursor: pointer; transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.auth-social__button:hover:not(:disabled) { background: var(--surface-2); border-color: var(--text-muted); }
+.auth-social__button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+@media (max-width: 360px) {
+  .auth-social__buttons { grid-template-columns: 1fr; }
+}

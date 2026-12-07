@@ -1,7 +1,5 @@
 import { useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { ar } from '../../../core/i18n/ar';
-import { isFirebaseConfigured } from '../../../core/firebase';
 import { useMarket } from '../../../core/data/useMarket';
 import { useLocationStore } from '../../../core/geo/geo';
 import { rankPharmacies } from '../../../core/geo/rankPharmacies';
@@ -15,12 +13,13 @@ import { MedicineCard } from '../components/MedicineCard';
 import { PharmacyCard } from '../components/PharmacyCard';
 import { LoginGate } from '../components/LoginGate';
 import { HowItWorks } from '../components/HowItWorks';
+import NotConfiguredPage from '../../system/NotConfiguredPage';
 
 const norm = (s) => s.toLowerCase().trim();
 
 /** الصفحة الرئيسية: بحث + تصنيفات + أدوية + صيدليات + طريقة العمل. */
 export default function HomePage() {
-  const { categories, medicines, pharmacies, summary, categoryOf, loading, error, needsLogin } = useMarket();
+  const { categories, medicines, pharmacies, summary, categoryOf, loading, error, needsLogin, needsConfiguration } = useMarket();
   const coords = useLocationStore((s) => s.coords);
   const [params, setParams] = useSearchParams();
   const q = params.get('q') || '';
@@ -48,10 +47,10 @@ export default function HomePage() {
     { label: 'تصنيف', value: categories.length },
   ];
 
+  if (needsConfiguration) return <NotConfiguredPage />;
+
   return (
     <div className="home">
-      {!isFirebaseConfigured && <Notice tone="info" style={{ marginBlockEnd: 16 }}>{ar.demoNotice}</Notice>}
-
       <Hero query={q} onQuery={(v) => setParam('q', v)} stats={stats} />
 
       {needsLogin ? <LoginGate /> : <>

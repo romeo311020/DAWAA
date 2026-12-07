@@ -1,11 +1,9 @@
 import { collection, getDocs, limit, orderBy, query, where } from 'firebase/firestore';
-import { db, isFirebaseConfigured } from '../firebase';
-import { categories as demoCats, demoInventory, medicines as demoMeds, pharmacies as demoPharmacies } from '../demo/demoData';
+import { db } from '../firebase';
 
 /**
  * طبقة قراءة بيانات السوق (الأدوية/الصيدليات/المخزون) من Firestore.
- * عند عدم ضبط Firebase تُرجع بيانات تجريبية بنفس الشكل. كل استعلام يطابق شروط Security Rules
- * (isActive / status=='approved' / pharmacyActive==true) وإلا يُرفض.
+ * كل استعلام يطابق شروط Security Rules (isActive / status=='approved' / pharmacyActive==true).
  */
 
 const ICONS = { pain: 'zap', cold: 'lungs', stomach: 'drop', vitamins: 'leaf', skin: 'bandage', kids: 'baby', eyes: 'eye', dental: 'tooth' };
@@ -26,28 +24,33 @@ const mapPharmacy = (d) => ({
 
 const rows = (snap) => snap.docs.map((x) => ({ id: x.id, ...x.data() }));
 
+function requireDatabase() {
+  if (!db) throw Object.assign(new Error('Firebase is not configured'), { code: 'app/not-configured' });
+  return db;
+}
+
 export async function fetchCategories() {
-  if (!isFirebaseConfigured) return demoCats;
-  const snap = await getDocs(query(collection(db, 'categories'), where('isActive', '==', true), limit(100)));
+  const database = requireDatabase();
+  const snap = await getDocs(query(collection(database, 'categories'), where('isActive', '==', true), limit(100)));
   return rows(snap).map(mapCategory).sort((a, b) => a.order - b.order);
 }
 
 export async function fetchMedicines() {
-  if (!isFirebaseConfigured) return demoMeds;
-  const snap = await getDocs(query(collection(db, 'medicines'), where('isActive', '==', true), orderBy('nameLower'), limit(500)));
+  const database = requireDatabase();
+  const snap = await getDocs(query(collection(database, 'medicines'), where('isActive', '==', true), orderBy('nameLower'), limit(500)));
   return rows(snap).map(mapMedicine);
 }
 
 export async function fetchPharmacies() {
-  if (!isFirebaseConfigured) return demoPharmacies;
-  const snap = await getDocs(query(collection(db, 'pharmacies'), where('status', '==', 'approved'), limit(300)));
+  const database = requireDatabase();
+  const snap = await getDocs(query(collection(database, 'pharmacies'), where('status', '==', 'approved'), limit(300)));
   return rows(snap).map(mapPharmacy);
 }
 
 /** كل صفوف المخزون الفعّالة (صيدليات معتمدة فقط). تُجمَّع في الواجهة حسب الدواء. */
 export async function fetchInventory() {
-  if (!isFirebaseConfigured) return demoInventory;
-  const snap = await getDocs(query(collection(db, 'pharmacy_inventory'), where('pharmacyActive', '==', true), limit(1500)));
+  const database = requireDatabase();
+  const snap = await getDocs(query(collection(database, 'pharmacy_inventory'), where('pharmacyActive', '==', true), limit(1500)));
   return rows(snap).map((r) => ({
     pharmacyId: r.pharmacyId, medicineId: r.medicineId, price: r.price, availability: r.availability, quantity: r.quantity,
   }));

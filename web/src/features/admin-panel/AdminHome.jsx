@@ -2,25 +2,37 @@ import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { isFirebaseConfigured } from '../../core/firebase';
 import { fetchPharmaciesByStatus } from '../../core/data/pharmacyService';
-import { adminStats, pendingPharmacies as demoPending, recentActivity } from '../../core/demo/demoData';
+import { fetchAdminOverview } from '../../core/data/adminService';
 import { Badge } from '../../shared/components/Badge';
 import { StatCard } from '../../shared/components/StatCard';
 import { Icon } from '../../shared/icons/Icon';
+import { Notice } from '../../shared/components/Notice';
+import { Skeleton } from '../../shared/components/Skeleton';
+import NotConfiguredPage from '../system/NotConfiguredPage';
 import '../../shared/components/DataTable.css';
 import './AdminHome.css';
 
-/** رئيسية الإدارة: مؤشرات المنصة + طلبات الصيدليات المعلّقة + آخر النشاط (تجريبي). */
+/** رئيسية الإدارة: مؤشرات وطلبات ونشاط من Firestore. */
 export default function AdminHome() {
+  const overview = useQuery({ queryKey: ['admin-overview'], queryFn: fetchAdminOverview, enabled: isFirebaseConfigured });
   const pend = useQuery({ queryKey: ['admin-pharmacies', 'pending'], queryFn: () => fetchPharmaciesByStatus('pending'), enabled: isFirebaseConfigured });
   const pendingPharmacies = isFirebaseConfigured
-    ? (pend.data || []).slice(0, 5).map((p) => ({ id: p.id, name: p.name, owner: p.private?.licenseNumber || '-', area: p.address?.city || '', date: 'جديد' }))
-    : demoPending;
+    ? (pend.data || []).slice(0, 5).map((p) => ({
+      id: p.id, name: p.name, owner: p.private?.licenseNumber || '-', area: p.address?.city || '',
+      date: p.createdAt?.toDate?.() ? p.createdAt.toDate().toLocaleDateString('ar-EG') : '—',
+    }))
+    : [];
+
+  if (!isFirebaseConfigured) return <NotConfiguredPage />;
+
   return (
     <>
       <h1>لوحة التحكم</h1>
       <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', marginBlockStart: 16 }}>
-        {adminStats.map((s) => <StatCard key={s.label} label={s.label} value={s.value} icon={s.icon} hint={s.delta} />)}
+        {overview.isLoading ? [0, 1, 2, 3].map((n) => <Skeleton key={n} style={{ height: 100 }} />)
+          : overview.data?.stats.map((s) => <StatCard key={s.label} {...s} />)}
       </div>
+      {(overview.error || pend.error) && <Notice icon="alert">تعذّر تحميل بيانات لوحة الإدارة من Firestore.</Notice>}
 
       <div className="adm">
         <section>
@@ -42,18 +54,20 @@ export default function AdminHome() {
               </tbody>
             </table>
           </div>
+          {!pend.isLoading && !pendingPharmacies.length && <p className="muted">لا توجد طلبات صيدليات معلّقة.</p>}
         </section>
 
         <section>
           <div className="section-title"><h2>آخر النشاط</h2></div>
           <ul className="feed">
-            {recentActivity.map((e) => (
+            {(overview.data?.activity || []).map((e) => (
               <li key={e.id} className="feed__item">
                 <span className="feed__icon"><Icon name={e.icon} size={18} /></span>
                 <div><p>{e.text}</p><span className="muted feed__time">{e.time}</span></div>
               </li>
             ))}
           </ul>
+          {!overview.isLoading && !overview.data?.activity.length && <p className="muted">لا توجد أحداث مسجلة بعد.</p>}
         </section>
       </div>
     </>

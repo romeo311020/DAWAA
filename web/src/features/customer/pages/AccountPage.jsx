@@ -13,16 +13,29 @@ export default function AccountPage() {
   const { user, role, logout } = useAuthStore();
   const { theme, toggle } = useThemeStore();
   const navigate = useNavigate();
+  const developersEntry = (
+    <Link to="/developers" className="acc__developers-entry">
+      <span className="acc__developers-icon"><Icon name="users" size={22} /></span>
+      <span className="acc__developers-copy">
+        <strong>{ar.credits.pageLink}</strong>
+        <span>{ar.credits.pageHint}</span>
+      </span>
+      <Icon name="chevron-left" size={20} />
+    </Link>
+  );
 
   if (!user) {
     return (
-      <CenterState title="أهلًا بك في دوائي" icon="user">
-        <p className="muted">سجّل الدخول لحفظ طلباتك ومتابعتها.</p>
-        <div className="row" style={{ justifyContent: 'center' }}>
-          <Link to="/login" className="btn btn--primary">{ar.auth.login}</Link>
-          <Link to="/register" className="btn btn--ghost">{ar.auth.register}</Link>
-        </div>
-      </CenterState>
+      <div className="acc acc--guest">
+        <CenterState title="أهلًا بك في دوائي" icon="user">
+          <p className="muted">سجّل الدخول لحفظ طلباتك ومتابعتها.</p>
+          <div className="row" style={{ justifyContent: 'center' }}>
+            <Link to="/login" className="btn btn--primary">{ar.auth.login}</Link>
+            <Link to="/register" className="btn btn--ghost">{ar.auth.register}</Link>
+          </div>
+        </CenterState>
+        {developersEntry}
+      </div>
     );
   }
 
@@ -34,7 +47,7 @@ export default function AccountPage() {
         <span className="acc__avatar"><Icon name="user" size={32} /></span>
         <div>
           <h2>{user.displayName || 'مستخدم دوائي'}</h2>
-          <p className="muted" dir="ltr" style={{ textAlign: 'start' }}>{user.email}</p>
+          <p className="muted" dir="ltr" style={{ textAlign: 'start' }}>{user.phoneNumber || user.email}</p>
         </div>
       </Card>
 
@@ -48,6 +61,7 @@ export default function AccountPage() {
         {role === 'admin' && <Link className="acc__row" to="/admin"><Icon name="shield" /> {ar.admin.panel}</Link>}
         <button className="acc__row acc__row--danger" onClick={exit}><Icon name="logout" /> {ar.auth.logout}</button>
       </Card>
+      {developersEntry}
     </div>
   );
 }
