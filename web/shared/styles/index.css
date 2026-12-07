@@ -1,0 +1,4 @@
+/* نقطة الدخول الوحيدة للأنماط العامة. أنماط كل مكون في ملف CSS بجانب مكوّنه. */
+@import './fonts.css';
+@import './tokens.css';
+@import './base.css';
