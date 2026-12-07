@@ -1,0 +1,1 @@
+import{j as n,I as t}from"./index-q-wZWMcw.js";function r({children:s,style:e,tone:i="warning",icon:o="info"}){return n.jsxs("p",{className:`notice notice--${i}`,style:e,children:[n.jsx(t,{name:o,size:18}),n.jsx("span",{children:s})]})}export{r as N};
