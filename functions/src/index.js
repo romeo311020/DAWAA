@@ -11,3 +11,6 @@ exports.setPharmacyStatus = require('./pharmacies/setPharmacyStatus').setPharmac
 
 // users
 exports.setUserStatus = require('./users/setUserStatus').setUserStatus;
+
+// admin: تعيين أول مدير بكود سري (مرة واحدة)
+exports.bootstrapAdmin = require('./admin/bootstrapAdmin').bootstrapAdmin;
