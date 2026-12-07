@@ -1,0 +1,8 @@
+.notice {
+  display: flex; align-items: flex-start; gap: var(--space-2);
+  padding: var(--space-3) var(--space-4); border-radius: var(--radius);
+  background: var(--warning-soft); color: var(--warning); font-size: 0.85rem;
+  border-inline-start: 4px solid currentColor;
+}
+.notice .icon { margin-block-start: 2px; }
+.notice--info { background: var(--primary-soft); color: var(--primary); }

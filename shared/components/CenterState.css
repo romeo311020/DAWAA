@@ -1,0 +1,8 @@
+.center-state {
+  min-height: 50vh; display: grid; place-content: center; justify-items: center;
+  gap: var(--space-3); text-align: center; padding: var(--space-5);
+}
+.center-state__icon {
+  display: grid; place-items: center; width: 64px; height: 64px; border-radius: 16px;
+  background: var(--primary-soft); color: var(--primary); transform: skewX(-6deg);
+}

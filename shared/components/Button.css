@@ -1,0 +1,25 @@
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: 44px; padding-inline: var(--space-4);
+  border: 1px solid transparent; border-radius: var(--radius);
+  font-weight: 700; text-decoration: none; letter-spacing: 0.01em;
+  transition: background var(--dur) var(--ease), transform var(--dur) var(--ease),
+    border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.btn:hover { text-decoration: none; }
+.btn:active { transform: scale(0.97); }
+.btn[disabled] { opacity: 0.55; cursor: not-allowed; }
+.btn--primary { background: var(--primary); color: var(--on-primary); }
+.btn--primary:hover:not([disabled]) { background: var(--primary-hover); box-shadow: 0 6px 16px color-mix(in srgb, var(--primary) 35%, transparent); }
+.btn--accent { background: var(--accent); color: var(--on-accent); }
+.btn--accent:hover:not([disabled]) { filter: brightness(1.08); box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 35%, transparent); }
+.btn--ghost { background: transparent; color: var(--text); border-color: var(--border); }
+.btn--ghost:hover:not([disabled]) { background: var(--surface-2); }
+.btn--danger { background: var(--danger); color: #fff; }
+.btn--block { width: 100%; }
+.btn--icon { padding-inline: 0; width: 44px; }
+.btn--sm { min-height: 34px; padding-inline: var(--space-3); font-size: 0.85rem; }
+
+/* الأزرار داخل الشريط الداكن */
+.on-bar .btn--ghost { color: var(--bar-text); border-color: color-mix(in srgb, var(--bar-text) 22%, transparent); }
+.on-bar .btn--ghost:hover:not([disabled]) { background: var(--bar-2); }
