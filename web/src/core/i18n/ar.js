@@ -6,11 +6,12 @@ export const ar = {
 
   // حقوق التصميم والإدارة: تظهر أسفل كل الصفحات
   credits: {
-    design: 'تصميم وتطوير المهندس روماني جرجس',
+    dev_ar: 'تطوير: روماني جرجس || جرجس مجيد',
+    dev_en: 'Development: Romany Garges || Garges Maged',
     platform: 'تطوير منصة NOVARA',
-    management: 'تحت إدارة جرجس مجيد',
     profileUrl: 'https://romeo311020.github.io/Romany-Profile/',
   },
+
 
   nav: {
     medicines: 'الأدوية',
