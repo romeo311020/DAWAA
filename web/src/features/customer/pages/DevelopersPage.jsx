@@ -93,7 +93,7 @@ export default function DevelopersPage() {
             <a className="developers-page__person-name" href={credits.profileUrl} target="_blank" rel="noopener noreferrer">
               {credits.gargesName}
             </a>
-            <a className="developers-page__whatsapp developers-page__username" href="https://wa.me/Garges.1g1"
+            <a className="developers-page__whatsapp developers-page__username" href="https://wa.me/201039721545"
               target="_blank" rel="noopener noreferrer">
               <Icon name="whatsapp" size={20} />
               <span dir="ltr">{credits.gargesUsername}</span>

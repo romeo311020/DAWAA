@@ -15,7 +15,7 @@ import { Notice } from '../../../shared/components/Notice';
 import { Icon } from '../../../shared/icons/Icon';
 import './JoinPharmacyPage.css';
 
-const EMPTY = { name: '', phone: '', licenseNumber: '', governorate: '', city: '', street: '' };
+const EMPTY = { name: '', phone: '', licenseNumber: '', governorate: '', city: '', street: '', mapUrl: '' };
 const STATUS = {
   pending: { tone: 'warning', text: 'طلبك قيد المراجعة من الإدارة. سنفحص الرخصة والبيانات ثم نفعّل صيدليتك.' },
   approved: { tone: 'success', text: 'تمت الموافقة على صيدليتك.' },
@@ -79,6 +79,7 @@ export default function JoinPharmacyPage() {
     e.preventDefault();
     setError('');
     if (Object.values(form).some((v) => !v.trim())) return setError('أكمل كل الحقول المطلوبة.');
+    if (!/^https?:\/\/\S{4,}$/i.test(form.mapUrl.trim())) return setError('أدخل رابط مكان الصيدلية على الخريطة (يبدأ بـ https://).');
     if (!file) return setError('أرفق صورة ترخيص الصيدلية.');
     if (file.size > 5 * 1024 * 1024) return setError('حجم الملف يجب ألا يتجاوز 5 ميجابايت.');
     setBusy(true);
@@ -111,6 +112,7 @@ export default function JoinPharmacyPage() {
           </div>
           <Field label="المدينة / الحي" value={form.city} onChange={set('city')} />
           <Field label="الشارع والعنوان" value={form.street} onChange={set('street')} />
+          <Field label="رابط الصيدلية من خرائط جوجل (مشاركة ثم نسخ الرابط)" dir="ltr" placeholder="https://maps.google.com/..." value={form.mapUrl} onChange={set('mapUrl')} />
 
           <div className="field">
             <label className="field__label" htmlFor="lic">صورة الترخيص (صورة أو PDF حتى 5 ميجابايت)</label>
