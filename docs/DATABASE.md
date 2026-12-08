@@ -1,5 +1,7 @@
 # هيكل قاعدة البيانات (Firestore) والصلاحيات
 
+Firestore قاعدة مستندات بلا أعمدة SQL: البيانات منظّمة في collections ثم documents وfields. هذا الملف يحدد أسماء المجموعات والحقول المتوقعة؛ نشر القواعد والفهارس لا ينشئ سجلات محتوى تلقائيًا.
+
 الأدوار (Custom Claims في التوكن، تُضبط من الخادم فقط):
 `role = customer | pharmacy | admin` و`pharmacyId` لصاحب الصيدلية المعتمدة.
 
@@ -21,7 +23,7 @@
 
 ## الحقول
 
-**users/{uid}**: displayName, email, phone, role, status(`active|suspended`), addresses[], themePref(`light|dark|null`), createdAt
+**users/{uid}**: displayName, email(nullable لمستخدم الهاتف), phone(E.164 موثّق من Firebase), role, status(`active|suspended`), addresses[], themePref(`light|dark|null`), createdAt
 
 **pharmacies/{id}** (عامة): name, phone, status(`pending|approved|rejected|suspended`), address{governorate, city, street, geo{lat,lng}}, workingHours, description, imageUrl, createdAt, updatedAt
 
@@ -58,7 +60,7 @@ users 1─1 carts · users 1─N orders N─1 pharmacies · users 1─N notifica
 - `medicines` و`categories` ← `where('isActive','==',true)`
 - `pharmacies` (للعميل) ← `where('status','==','approved')`
 - `pharmacy_inventory` (للعميل) ← `where('pharmacyActive','==',true)`
-- طلبات العميل ← `where('customerUid','==',uid)` · طلبات الصيدلية ← `where('pharmacyId','==',claimPharmacyId)`
+- طلبات العميل ← `where('customerUid','==',uid)` · طلبات الصيدلية ← `where('pharmacyId','==',claimPharmacyId)` مع `orderBy('createdAt','desc')`
 - إشعارات ← `where('toUid','==',uid)`
 
 الفهارس المركّبة معرّفة في `firestore.indexes.json`.

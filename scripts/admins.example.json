@@ -1,3 +1,4 @@
 {
-  "admins": ["admin1@example.com", "admin2@example.com"]
+  "uids": ["firebase-auth-uid-for-phone-admin"],
+  "emails": ["admin@example.com"]
 }

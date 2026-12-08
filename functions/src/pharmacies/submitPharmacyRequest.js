@@ -19,6 +19,11 @@ exports.submitPharmacyRequest = onCall({ region: REGION }, async (request) => {
   const city = str(d.city, 'city', 2, 60);
   const street = str(d.street, 'street', 2, 120);
   const licenseImagePath = str(d.licenseImagePath, 'licenseImagePath', 10, 300);
+  // رابط مكان الصيدلية على الخريطة: يجب أن يكون http(s) فقط
+  const mapUrl = str(d.mapUrl, 'mapUrl', 8, 500);
+  if (!/^https?:\/\/\S+$/i.test(mapUrl)) {
+    throw new HttpsError('invalid-argument', 'رابط مكان الصيدلية غير صالح.');
+  }
 
   // مسار الرخصة يجب أن يكون تحت مجلد هذا المستخدم فقط
   if (!licenseImagePath.startsWith(`pharmacy_licenses/${auth.uid}/`) || licenseImagePath.includes('..')) {
@@ -44,7 +49,7 @@ exports.submitPharmacyRequest = onCall({ region: REGION }, async (request) => {
   const now = FieldValue.serverTimestamp();
   const batch = db().batch();
   batch.set(ref, {
-    name, phone, status: 'pending',
+    name, phone, mapUrl, status: 'pending',
     address: { governorate, city, street, geo },
     workingHours: null, description: null, imageUrl: null,
     createdAt: now, updatedAt: now,
