@@ -19,7 +19,7 @@ export const ar = {
     gargesName: 'جرجس مجيد',
     portfolio: 'Portfolio',
     whatsapp: 'تواصل عبر واتساب',
-    gargesUsername: '@Garges.1g1',
+    gargesUsername: '01039721545',
     copyNumber: 'نسخ الرقم',
     copied: 'تم نسخ الرقم',
     copyright: '© 2026 All Rights Reserved.',

@@ -14,7 +14,7 @@ export async function submitPharmacyRequest({ uid, form, file, coords }) {
   await uploadBytes(ref(storage, licenseImagePath), file, { contentType: file.type });
   return call('submitPharmacyRequest', {
     name: form.name.trim(), phone: form.phone.trim(), licenseNumber: form.licenseNumber.trim(),
-    governorate: form.governorate, city: form.city.trim(), street: form.street.trim(),
+    governorate: form.governorate, city: form.city.trim(), street: form.street.trim(), mapUrl: form.mapUrl.trim(),
     licenseImagePath, ...(coords ? { lat: coords.lat, lng: coords.lng } : {}),
   });
 }
